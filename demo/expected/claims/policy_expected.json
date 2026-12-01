@@ -1,0 +1,11 @@
+{
+  "trace": "demo/traces/policy_drift.json",
+  "expected_claims": [
+    {
+      "claim_type": "policy.apply",
+      "category": "policy_apply",
+      "entities": { "policy_version": "v3", "window_days": 14 },
+      "min_confidence": 0.9
+    }
+  ]
+}

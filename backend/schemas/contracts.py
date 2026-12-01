@@ -39,22 +39,43 @@ class RunResponse(BaseModel):
 
 
 class ExtractClaimsRequest(BaseModel):
-    run_id: str
+    """Extract from an existing run or directly from an uploaded trace.
+
+    Stage 3.2 supports inline traces; run lookup is added with run persistence.
+    """
+
+    run_id: str | None = None
+    trace: dict[str, Any] | None = None
+    actor: str | None = None
 
 
 class ClaimOut(BaseModel):
     claim_id: str
     claim_type: str
+    category: str = "other"
     text: str
     normalized_action: str
     source_span: str
     confidence: float
     payload: dict[str, Any] = Field(default_factory=dict)
+    actor: str = ""
+    status: str = "success"
+    entities: dict[str, Any] = Field(default_factory=dict)
+    evidence: list[str] = Field(default_factory=list)
+    timestamp: str | None = None
+
+
+class RejectedClaimOut(BaseModel):
+    text: str
+    source_span: str
+    reason: str
+    action_guess: str | None = None
 
 
 class ExtractClaimsResponse(BaseModel):
-    run_id: str
-    claims: list[ClaimOut]
+    run_id: str | None = None
+    claims: list[ClaimOut] = Field(default_factory=list)
+    rejected: list[RejectedClaimOut] = Field(default_factory=list)
 
 
 # --- Verification ---

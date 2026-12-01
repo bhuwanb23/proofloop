@@ -6,7 +6,7 @@
 | 1 — Product Design | Defined |
 | 2 — Sprint Planning | Defined |
 | 3.1 — Project Setup | Complete |
-| 3.2 — Claim Extraction | Next |
+| 3.2 — Claim Extraction | Complete |
 | 3.3 — Connector Framework | Pending |
 | 3.4 — Stripe Connector | Pending |
 | 3.5 — Policy Connector | Pending |

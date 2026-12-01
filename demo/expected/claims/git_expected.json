@@ -1,0 +1,17 @@
+{
+  "trace": "demo/traces/git_claim_failure.json",
+  "expected_claims": [
+    {
+      "claim_type": "email.send",
+      "category": "notification",
+      "entities": { "recipient": "customer123@example.com", "template": "refund_confirmation" },
+      "min_confidence": 0.9
+    },
+    {
+      "claim_type": "file.modify",
+      "category": "file_change",
+      "entities": { "file": "auth.py" },
+      "min_confidence": 0.9
+    }
+  ]
+}

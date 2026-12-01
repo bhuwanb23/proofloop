@@ -66,7 +66,8 @@ docker compose up
 | 1 — Product Design | ✅ Defined |
 | 2 — Sprint Planning | ✅ Defined |
 | 3.1 — Project Setup | ✅ Complete |
-| 3.2–3.7 — Engine build | ⏳ Pending |
+| 3.2 — Claim Extraction | ✅ Complete |
+| 3.3–3.7 — Engine build | ⏳ Pending |
 
 Planning docs live in [`hackathon/`](./hackathon) and [`hackathon/plans/`](./hackathon/plans).
 

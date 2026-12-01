@@ -1,0 +1,11 @@
+{
+  "trace": "demo/traces/refund_failure.json",
+  "expected_claims": [
+    {
+      "claim_type": "refund.execute",
+      "category": "refund",
+      "entities": { "amount": 50, "currency": "usd", "customer": "123" },
+      "min_confidence": 0.9
+    }
+  ]
+}
