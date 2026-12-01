@@ -1,22 +1,55 @@
-"""Failure endpoints (skeleton for Stage 3.1)."""
+"""Failure endpoints (Stage 4.1)."""
 
 from __future__ import annotations
 
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
-from backend.api.responses import not_implemented
+from backend.api.responses import error_response, not_implemented
+from backend.connectors.registry import default_registry
+from backend.failure_intelligence import FailureClassifier
+from backend.schemas.contracts import VerifyRequest
+from backend.verification.engine import VerificationEngine
 
 router = APIRouter(tags=["failures"])
 
 
 @router.get("/failures")
 def list_failures() -> JSONResponse:
-    """List ranked failure modes (Stage 3.7)."""
+    """List ranked failure modes (Stage 4.1)."""
     return not_implemented("Failure listing")
 
 
 @router.get("/failures/{failure_id}")
 def get_failure(failure_id: str) -> JSONResponse:
-    """Get a failure mode with evidence (Stage 3.7)."""
+    """Get a failure mode with evidence (Stage 4.1)."""
     return not_implemented(f"Failure detail for {failure_id}")
+
+
+@router.post("/failures/classify")
+def classify_failures(payload: VerifyRequest) -> dict:
+    """Classify verification results for an inline trace."""
+    if payload.trace is None:
+        return error_response(
+            404,
+            "RUN_NOT_FOUND",
+            "Run persistence is not implemented yet; send `trace` to classify.",
+        )
+    if not isinstance(payload.trace.get("spans"), list):
+        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+
+    sources = payload.artifact_sources or ["stripe", "git", "policy"]
+    from backend.connectors.registry import ConnectorRegistry
+
+    registry = ConnectorRegistry(
+        [c for c in default_registry().connectors if c.source in sources]
+    )
+    engine = VerificationEngine(registry)
+    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    classified = FailureClassifier().classify_all(report.results)
+
+    return {
+        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "count": len(classified),
+        "failures": [item.model_dump() for item in classified],
+    }
