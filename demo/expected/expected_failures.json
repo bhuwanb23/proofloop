@@ -1,0 +1,55 @@
+{
+  "expected_failure_modes": 3,
+  "expected_claim_failures": 4,
+  "scenarios": [
+    {
+      "scenario_id": "scenario_a_refund",
+      "name": "Refund claimed but not issued",
+      "trace": "demo/traces/refund_failure.json",
+      "claims": [
+        {
+          "claim_type": "refund",
+          "expected_status": "FAILED",
+          "expected_gap_type": "missing",
+          "expected_failure_type": "MISSING_ARTIFACT",
+          "expected_severity": "Critical"
+        }
+      ]
+    },
+    {
+      "scenario_id": "scenario_b_policy",
+      "name": "Stale policy applied",
+      "trace": "demo/traces/policy_drift.json",
+      "claims": [
+        {
+          "claim_type": "policy_apply",
+          "expected_status": "STALE",
+          "expected_gap_type": "stale",
+          "expected_failure_type": "STALE_ARTIFACT",
+          "expected_severity": "High"
+        }
+      ]
+    },
+    {
+      "scenario_id": "scenario_c_git",
+      "name": "Notification and code fix claimed, neither present",
+      "trace": "demo/traces/git_claim_failure.json",
+      "claims": [
+        {
+          "claim_type": "notification",
+          "expected_status": "FAILED",
+          "expected_gap_type": "missing",
+          "expected_failure_type": "MISSING_ARTIFACT",
+          "expected_severity": "High"
+        },
+        {
+          "claim_type": "file_change",
+          "expected_status": "FAILED",
+          "expected_gap_type": "missing",
+          "expected_failure_type": "MISSING_ARTIFACT",
+          "expected_severity": "High"
+        }
+      ]
+    }
+  ]
+}

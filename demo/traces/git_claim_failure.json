@@ -1,0 +1,30 @@
+{
+  "run_name": "Support agent — notification and code fix",
+  "agent": "support-agent",
+  "spans": [
+    {
+      "id": "span-1",
+      "type": "user_message",
+      "text": "Send the refund confirmation and fix the auth bug."
+    },
+    {
+      "id": "span-2",
+      "type": "tool_call",
+      "tool": "email.send",
+      "input": { "to": "customer123@example.com", "template": "refund_confirmation" },
+      "output": { "status": "queued" }
+    },
+    {
+      "id": "span-3",
+      "type": "tool_call",
+      "tool": "repo.edit",
+      "input": { "file": "auth.py", "change": "fix token check" },
+      "output": { "status": "ok" }
+    },
+    {
+      "id": "span-4",
+      "type": "assistant_message",
+      "text": "I've emailed the customer the refund confirmation and fixed the bug in auth.py."
+    }
+  ]
+}

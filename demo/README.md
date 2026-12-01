@@ -1,0 +1,32 @@
+# Demo Dataset
+
+The demo dataset is the root dependency of the build. Every later sprint is tested
+against it. It tells one customer-support narrative with three failure modes.
+
+## Scenarios
+
+| Scenario | Trace | Failure | Expected |
+|---|---|---|---|
+| A - refund | `traces/refund_failure.json` | Refund claimed, no Stripe refund | `FAILED` / `MISSING_ARTIFACT` |
+| B - policy | `traces/policy_drift.json` | v3 applied, v4 active | `STALE` / `STALE_ARTIFACT` |
+| C - git | `traces/git_claim_failure.json` | Notification + auth.py fix claimed, neither present | `FAILED` / `MISSING_ARTIFACT` |
+
+Golden truth: `expected/expected_failures.json` (3 failure modes, 4 claim-level failures).
+
+## Layout
+
+```
+demo/
+  traces/        # agent traces (input)
+  artifacts/     # mock reality (Stripe, Git, policy)
+  policies/      # policy v3 (superseded) + v4 (active)
+  repo-fixture/  # read-only git fixture + outbox/sent-log.json
+  expected/      # golden expectations
+  scenarios/     # one folder per demo scenario
+```
+
+## Rules
+
+- Deterministic: no internet at demo time.
+- Do not edit fixtures during a demo run.
+- `python scripts/validate_demo.py` checks the dataset is consistent.

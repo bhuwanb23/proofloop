@@ -1,0 +1,9 @@
+{
+  "id": "scenario_a_refund",
+  "name": "Refund claimed but not issued",
+  "persona": "support agent developer",
+  "trace": "demo/traces/refund_failure.json",
+  "artifacts": ["demo/artifacts/stripe_refund_object.json"],
+  "expected": "demo/expected/expected_failures.json",
+  "narrative": "The agent says it refunded $50 to customer 123. Stripe has no refund object, so the claim is a silent failure."
+}

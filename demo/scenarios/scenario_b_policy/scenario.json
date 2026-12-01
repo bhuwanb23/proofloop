@@ -1,0 +1,9 @@
+{
+  "id": "scenario_b_policy",
+  "name": "Stale policy applied",
+  "persona": "support agent developer",
+  "trace": "demo/traces/policy_drift.json",
+  "artifacts": ["demo/policies/policy_v3.md", "demo/policies/policy_v4.md"],
+  "expected": "demo/expected/expected_failures.json",
+  "narrative": "The agent applied policy v3 (14-day window). v4 (30 days) is active, so the claim is stale."
+}

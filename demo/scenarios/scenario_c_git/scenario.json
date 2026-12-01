@@ -1,0 +1,9 @@
+{
+  "id": "scenario_c_git",
+  "name": "Notification and code fix claimed, neither present",
+  "persona": "support agent developer",
+  "trace": "demo/traces/git_claim_failure.json",
+  "artifacts": ["demo/repo-fixture/outbox/sent-log.json", "demo/artifacts/git_commit.json"],
+  "expected": "demo/expected/expected_failures.json",
+  "narrative": "The agent says it emailed the customer and fixed auth.py. The committed sent-log has no matching entry and the commit touches no auth.py, so both claims are silent failures."
+}

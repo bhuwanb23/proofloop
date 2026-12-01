@@ -1,0 +1,10 @@
+{
+  "object": "list",
+  "url": "/v1/refunds",
+  "has_more": false,
+  "data": [],
+  "meta": {
+    "query": { "customer": "123" },
+    "note": "No refund object exists for customer 123. The agent's claim is unsupported."
+  }
+}
