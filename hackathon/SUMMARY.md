@@ -1,4 +1,4 @@
-# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 + Define Final (Consolidated Summary)
+# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 + Define Final + System Design v1 (Consolidated Summary)
 
 **Hackathon:** Hack4TodayOrg LaunchPad Hacks (open-ended, student), deadline Dec 4, 2026.
 **Phases covered:** Empathize (complete) + Define Sprint 0 (complete). No building yet.
@@ -178,7 +178,44 @@ This is stronger than "agent observability tool." The real theme is **Trust: did
 
 **Fallback if build risk is a concern: LaunchGuard AI (C)** — highest buildability, clearest checks, lowest technical risk.
 
-**Phase status:** Empathize (complete) + Define Sprint 0 (complete) + Define Sprint 1 (Pass ✅) + Define Final (complete). Product renamed: SilentFail → MVP codename only; product = **Reality Verification Layer for AI Systems** (ProofLoop). Category Collapse Test: PASS. Verification sources locked: Stripe, Git, Policy Docs. Failure taxonomy: 6 types. Detection engine: 80/20 rules/LLM. MVP scope locked + kill list. Demo script locked (150s). Technical assumptions set. PRD v1 written. Full detail: `hackathon/DEFINE_FINAL.md`. Next: System Design → Build. Do not build yet.
+**Phase status:** Empathize ✅ + Define Sprint 0 ✅ + Define Sprint 1 ✅ (Pass) + Define Final ✅ + System Design v1 ✅. Product = **Reality Verification Layer for AI Systems** (ProofLoop; codename SilentFail). Category Collapse Test: PASS. Verification sources: Stripe, Git, Policy. Failure taxonomy: 6 types. Detection: 80/20. MVP scope locked + kill list. Demo script locked (150s). Tech stack: Python/FastAPI + React + SQLite. Build order: 9 steps. Risk register: 4 risks. Full detail: `hackathon/SYSTEM_DESIGN_V1.md`. Next: Build. Do not build yet.
+
+---
+
+# PART 5 — SYSTEM DESIGN v1 (summary)
+
+## Strategic Narrowing (External Narrative)
+AI Customer Support Agents only. 3 failures framed as one customer-support workflow (refund, notification, policy version) → one persona, one workflow, one narrative.
+
+## Architecture
+Trace Ingestion → Claim Extractor → Artifact Connectors → Verification Engine → Failure Classifier → Severity Engine → Fix Generator → UI.
+
+## Component Boundaries
+Backend (API), Verification Core (deterministic), Artifact Adapters (Stripe/Git/Policy), Claim Extractor (80/20), Failure Classifier, Severity Engine, Fix Generator, Frontend (single page), Demo Dataset.
+
+## Data Schemas
+Claim, Artifact, VerificationResult, FailureMode, FixSuggestion (full field definitions in `hackathon/SYSTEM_DESIGN_V1.md`).
+
+## Artifact Adapters
+StripeAdapter (GET /v1/refunds by charge/payment_intent; status+amount check), GitAdapter (git diff/show; changed-file check), PolicyAdapter (latest versioned policy; version+rule check). Common interface: fetch/normalize/verify.
+
+## Detection Engine
+80% rules + 20% LLM. Invariant: pass/fail decided by Verification Core (rules); LLM never overrides.
+
+## API Contracts
+POST /traces, GET /traces/{id}/claims, POST /verify, GET /failures, GET /failures/{id}, GET /runs/{id}/comparison, GET /health.
+
+## Build Order (9 steps)
+1 Demo dataset → 2 Claim schema → 3 Verification engine → 4 Stripe validator → 5 Policy validator → 6 Git validator → 7 Failure grouping → 8 UI → 9 Demo script.
+
+## Risk Register
+1 Looks like LangSmith → repeat "we verify reality". 2 LLM hallucinated verification → deterministic core. 3 Too many integrations → cap at 3. 4 Detection becomes research project → 80/20.
+
+## Tech Stack
+Python + FastAPI + SQLite; minimal React; OpenAI/Anthropic (rules-first); Stripe test mode, local git, versioned policy markdown; no auth/multi-tenancy.
+
+## Next
+System Design v1 complete → Build (follow Build Order). Do not build yet pending user go-ahead.
 
 ---
 
