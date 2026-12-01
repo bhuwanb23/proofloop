@@ -6,6 +6,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from backend.api.responses import error_response, not_implemented
+from backend.clustering import FailureClusterer
 from backend.connectors.registry import default_registry
 from backend.failure_intelligence import FailureClassifier
 from backend.schemas.contracts import VerifyRequest
@@ -92,4 +93,33 @@ def prioritize_failures(payload: VerifyRequest) -> dict:
             }
             for item in prioritized
         ],
+    }
+
+
+@router.post("/failures/cluster")
+def cluster_failures(payload: VerifyRequest) -> dict:
+    """Classify, prioritize and cluster failures for an inline trace."""
+    if payload.trace is None:
+        return error_response(
+            404,
+            "RUN_NOT_FOUND",
+            "Run persistence is not implemented yet; send `trace` to cluster.",
+        )
+    if not isinstance(payload.trace.get("spans"), list):
+        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+
+    sources = payload.artifact_sources or ["stripe", "git", "policy"]
+    from backend.connectors.registry import ConnectorRegistry
+
+    registry = ConnectorRegistry(
+        [c for c in default_registry().connectors if c.source in sources]
+    )
+    engine = VerificationEngine(registry)
+    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    classified = FailureClassifier().classify_all(report.results)
+    clusters = FailureClusterer().cluster(classified)
+    return {
+        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "count": len(clusters),
+        "clusters": [c.model_dump() for c in clusters],
     }
