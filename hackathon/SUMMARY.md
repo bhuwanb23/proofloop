@@ -1,4 +1,4 @@
-# LaunchPad Hacks — Empathize + Define Sprint 0 (Consolidated Summary)
+# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 (Consolidated Summary)
 
 **Hackathon:** Hack4TodayOrg LaunchPad Hacks (open-ended, student), deadline Dec 4, 2026.
 **Phases covered:** Empathize (complete) + Define Sprint 0 (complete). No building yet.
@@ -178,4 +178,4 @@ This is stronger than "agent observability tool." The real theme is **Trust: did
 
 **Fallback if build risk is a concern: LaunchGuard AI (C)** — highest buildability, clearest checks, lowest technical risk.
 
-**Phase status:** Empathize (complete) + Define Sprint 0 (complete). Deliverables: 78 pain points (50+ ✓), 22 opportunities (20+ ✓), 10 clusters ✓, 3 super-clusters ✓, 5 directions ✓, 3 friction narratives ✓, Define Sprint 0 for top 3 (JTBD, economics, alternatives, wedge, journey, metric) ✓. Next: Define (lock final idea + write spec/PRD + scope MVP). Do not build yet.
+**Phase status:** Empathize (complete) + Define Sprint 0 (complete) + Define Sprint 1 (complete). Deliverables: 78 pain points (50+ ✓), 22 opportunities (20+ ✓), 10 clusters ✓, 3 super-clusters ✓, 5 directions ✓, 3 friction narratives ✓, Define Sprint 0 ✓, Define Sprint 1 (thesis, category, 10s diff, reality-verification model, magical demo, kill list, reality distortion map, one metric) ✓. Full Define Sprint 1 detail: `hackathon/DEFINE_SPRINT_1.md`. Next: Define Final → PRD → MVP Scope Lock → System Design → Build. Do not build yet.
