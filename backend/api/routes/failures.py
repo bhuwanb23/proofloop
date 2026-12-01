@@ -9,6 +9,7 @@ from backend.api.responses import error_response, not_implemented
 from backend.connectors.registry import default_registry
 from backend.failure_intelligence import FailureClassifier
 from backend.schemas.contracts import VerifyRequest
+from backend.severity_engine import SeverityEngine
 from backend.verification.engine import VerificationEngine
 
 router = APIRouter(tags=["failures"])
@@ -52,4 +53,43 @@ def classify_failures(payload: VerifyRequest) -> dict:
         "run_id": payload.run_id or payload.trace.get("run_id"),
         "count": len(classified),
         "failures": [item.model_dump() for item in classified],
+    }
+
+
+@router.post("/failures/prioritize")
+def prioritize_failures(payload: VerifyRequest) -> dict:
+    """Classify and prioritize failures for an inline trace."""
+    if payload.trace is None:
+        return error_response(
+            404,
+            "RUN_NOT_FOUND",
+            "Run persistence is not implemented yet; send `trace` to prioritize.",
+        )
+    if not isinstance(payload.trace.get("spans"), list):
+        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+
+    sources = payload.artifact_sources or ["stripe", "git", "policy"]
+    from backend.connectors.registry import ConnectorRegistry
+
+    registry = ConnectorRegistry(
+        [c for c in default_registry().connectors if c.source in sources]
+    )
+    engine = VerificationEngine(registry)
+    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    classified = FailureClassifier().classify_all(report.results)
+    affected = payload.affected_count if hasattr(payload, "affected_count") and payload.affected_count else 1
+    occurrence = payload.occurrence_count if hasattr(payload, "occurrence_count") and payload.occurrence_count else 1
+    prioritized = SeverityEngine().assess_all(
+        classified, affected_count=affected, occurrence_count=occurrence
+    )
+    return {
+        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "count": len(prioritized),
+        "failures": [
+            {
+                "failure": item.failure.model_dump(),
+                "severity": item.severity.model_dump(),
+            }
+            for item in prioritized
+        ],
     }

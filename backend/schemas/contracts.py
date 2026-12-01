@@ -86,6 +86,8 @@ class VerifyRequest(BaseModel):
     trace: dict[str, Any] | None = None
     actor: str | None = None
     artifact_sources: list[str] = Field(default_factory=lambda: ["stripe", "git", "policy"])
+    affected_count: int | None = None
+    occurrence_count: int | None = None
 
 
 class VerifyMetrics(BaseModel):
