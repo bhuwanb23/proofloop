@@ -1,4 +1,4 @@
-# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 + Define Final + System Design v1 (Consolidated Summary)
+# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 + Define Final + System Design v1 + Ideate (Consolidated Summary)
 
 **Hackathon:** Hack4TodayOrg LaunchPad Hacks (open-ended, student), deadline Dec 4, 2026.
 **Phases covered:** Empathize (complete) + Define Sprint 0 (complete). No building yet.
@@ -178,7 +178,38 @@ This is stronger than "agent observability tool." The real theme is **Trust: did
 
 **Fallback if build risk is a concern: LaunchGuard AI (C)** — highest buildability, clearest checks, lowest technical risk.
 
-**Phase status:** Empathize ✅ + Define Sprint 0 ✅ + Define Sprint 1 ✅ (Pass) + Define Final ✅ + System Design v1 ✅. Product = **Reality Verification Layer for AI Systems** (ProofLoop; codename SilentFail). Category Collapse Test: PASS. Verification sources: Stripe, Git, Policy. Failure taxonomy: 6 types. Detection: 80/20. MVP scope locked + kill list. Demo script locked (150s). Tech stack: Python/FastAPI + React + SQLite. Build order: 9 steps. Risk register: 4 risks. Full detail: `hackathon/SYSTEM_DESIGN_V1.md`. Next: Build. Do not build yet.
+**Phase status:** Empathize ✅ + Define Sprint 0 ✅ + Define Sprint 1 ✅ (Pass) + Define Final ✅ + System Design v1 ✅ + Ideate ✅. Product = **Reality Verification Layer for AI Systems** (ProofLoop; codename SilentFail). Category Collapse Test: PASS. Verification sources: Stripe, Git, Policy. Failure taxonomy: 6 types. Detection: 80/20. MVP scope locked + kill list. Demo script locked (150s). Tech stack: Python/FastAPI + React + SQLite. Build order: 9 steps. Risk register: 4 risks. Ideate: 8 MVP features, 12 v2 expansions, 6 alternatives, 6 moonshots, 5 clusters. Full detail: `hackathon/IDEATE_PHASE.md`. Next: Build. Do not build yet.
+
+---
+
+# PART 6 — IDEATE (summary)
+
+## Ideation Framing
+HMW questions (8) around verifiable "done", no-eval detection, mismatch→fix, proof of reality, ranking, re-verification, magical UX, honest core. Constraint: stay inside MVP kill list.
+
+## Core Ideation (MVP-aligned)
+10 ideas (I1–I10); 8 selected for MVP (I1,I2,I3,I4,I5,I6,I7,I10); I8,I9 deferred (nice-to-have).
+
+## Expansion Ideation (v2)
+12 ideas (E1–E12): auto-apply patch, email delivery, DB/webhook, filesystem, Slack/Jira/Salesforce (killed), trend analytics (killed), multi-user (killed), cost attribution, policy authoring UI, agent SDK, CI gate, shareable report.
+
+## Alternative Approaches
+6 evaluated (A–F): A proxy-inline rejected, B handcrafted evals rejected, C LLM-only rejected, D rules+LLM adopted (80/20), E agent SDK deferred, F browser capture rejected.
+
+## Wild Ideas (Moonshots)
+6 (W1–W6): Truth Badge, Reality Diff, Failure Replay, Policy as Code, Claim Marketplace, Agent Trust Score.
+
+## Idea Clusters
+5: C-Verify (core), C-Evidence, C-Fix, C-Loop, C-Trust (moonshot vision).
+
+## Prioritization
+Do now (MVP): I1,I2,I3,I5,I7,I10. Do if time: I4,I6,I8,I9. Do later (v2): E1–E12. Pitch only: W1–W6.
+
+## Ideation Output Summary
+8 MVP features, 12 v2 expansions, 6 alternatives, 6 moonshots, 5 clusters. No scope creep; kill list respected.
+
+## Next
+Ideate complete → Build (follow Build Order). Do not build yet pending user go-ahead.
 
 ---
 
