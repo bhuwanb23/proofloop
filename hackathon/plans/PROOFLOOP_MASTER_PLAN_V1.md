@@ -99,6 +99,8 @@ Deliverables: `UX_SPEC.md`
 
 ## Stage 2 — Sprint Planning
 
+**Detailed specs (split by deliverable):** `hackathon/plans/stage-2/SPRINT_PLAN.md`, `hackathon/plans/stage-2/DEPENDENCY_GRAPH.md`, `hackathon/plans/stage-2/BUILD_ORDER.md`, `hackathon/plans/stage-2/RISK_REGISTER.md`, `hackathon/plans/stage-2/ACCEPTANCE_CRITERIA.md`. Index: `hackathon/plans/stage-2/README.md`.
+
 **Goal:** Convert design into build tasks.
 
 ### 2.1 MVP Breakdown
@@ -321,7 +323,7 @@ Once Stage 1.1 is locked, the build becomes straightforward and much lower risk.
 |---|---|---|
 | 0 | Discovery & Definition | ✅ Complete |
 | 1 | Product Design | 📝 Defined (spec written; not built) |
-| 2 | Sprint Planning | ⏳ Pending |
+| 2 | Sprint Planning | 📝 Defined (spec written; not built) |
 | 3 | Core Engine Development | ⏳ Pending |
 | 4 | Failure Intelligence | ⏳ Pending |
 | 5 | Fix Intelligence | ⏳ Pending |
