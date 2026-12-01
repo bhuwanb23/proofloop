@@ -10,6 +10,7 @@ from backend.clustering import FailureClusterer
 from backend.connectors.registry import default_registry
 from backend.evidence_builder import EvidenceBuilder
 from backend.failure_intelligence import FailureClassifier
+from backend.root_cause import RootCauseGenerator
 from backend.schemas.contracts import VerifyRequest
 from backend.severity_engine import SeverityEngine
 from backend.verification.engine import VerificationEngine
@@ -154,4 +155,39 @@ def build_evidence(payload: VerifyRequest) -> dict:
         "run_id": payload.run_id or payload.trace.get("run_id"),
         "count": len(packets),
         "evidence": packets,
+    }
+
+
+@router.post("/failures/root-cause")
+def root_cause(payload: VerifyRequest) -> dict:
+    """Generate root causes for clustered failures."""
+    if payload.trace is None:
+        return error_response(
+            404,
+            "RUN_NOT_FOUND",
+            "Run persistence is not implemented yet; send `trace` to generate root causes.",
+        )
+    if not isinstance(payload.trace.get("spans"), list):
+        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+
+    sources = payload.artifact_sources or ["stripe", "git", "policy"]
+    from backend.connectors.registry import ConnectorRegistry
+
+    registry = ConnectorRegistry(
+        [c for c in default_registry().connectors if c.source in sources]
+    )
+    engine = VerificationEngine(registry)
+    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    classified = FailureClassifier().classify_all(report.results)
+    clusters = FailureClusterer().cluster(classified)
+    results_map = {r.verification_id: r for r in report.results}
+    packets = [EvidenceBuilder().build(c, classified, results_map) for c in clusters]
+    reports = [
+        RootCauseGenerator().generate(cluster=c, evidence=p, failure=next((f for f in classified if f.grouping_key == c.grouping_key), None)).model_dump()
+        for c, p in zip(clusters, packets, strict=False)
+    ]
+    return {
+        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "count": len(reports),
+        "root_causes": reports,
     }
