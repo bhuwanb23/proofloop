@@ -13,6 +13,16 @@ against it. It tells one customer-support narrative with three failure modes.
 
 Golden truth: `expected/expected_failures.json` (3 failure modes, 4 claim-level failures).
 
+## Stripe financial scenarios
+
+| Scenario | Fixture | Expected |
+|---|---|---|
+| `stripe_refund_missing` | `artifacts/stripe_refund_object.json` | `FAILED` / `MISSING_ARTIFACT` / Critical |
+| `stripe_refund_mismatch` | `artifacts/stripe_refund_mismatch.json` | `FAILED` / `AMOUNT_MISMATCH` / High |
+| `stripe_refund_pending` | `artifacts/stripe_refund_pending.json` | `PARTIAL` / `STATUS_MISMATCH` / High |
+
+Golden truth: `expected/stripe_scenarios.json`.
+
 ## Layout
 
 ```

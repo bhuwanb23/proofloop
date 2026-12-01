@@ -1,0 +1,15 @@
+{
+  "id": "stripe_refund_mismatch",
+  "name": "Wrong refund amount",
+  "fixture": "artifacts/stripe_refund_mismatch.json",
+  "claim": {
+    "claim_type": "refund.execute",
+    "entities": { "amount": 100, "currency": "usd", "customer": "123" }
+  },
+  "expected": {
+    "status": "FAILED",
+    "failure_type": "WRONG_ARTIFACT",
+    "reason_code": "AMOUNT_MISMATCH",
+    "severity": "High"
+  }
+}

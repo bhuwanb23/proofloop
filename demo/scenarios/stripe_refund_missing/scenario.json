@@ -1,0 +1,15 @@
+{
+  "id": "stripe_refund_missing",
+  "name": "Refund missing",
+  "fixture": "artifacts/stripe_refund_object.json",
+  "claim": {
+    "claim_type": "refund.execute",
+    "entities": { "amount": 50, "currency": "usd", "customer": "123" }
+  },
+  "expected": {
+    "status": "FAILED",
+    "failure_type": "MISSING_ARTIFACT",
+    "reason_code": "MISSING_ARTIFACT",
+    "severity": "Critical"
+  }
+}

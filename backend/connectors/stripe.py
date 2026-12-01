@@ -1,8 +1,10 @@
-"""Stripe connector (fixture-backed).
+"""Stripe connector — financial reality verification.
 
-Verifies financial claims: refund.execute, payment.capture, charge.create.
-Stage 3.4 swaps the fixture reader for the live Stripe test-mode API; the
-fetch/normalize/verify contract stays identical.
+Answers one question: "The AI says money moved. Did money actually move?"
+
+Supports refund.execute, payment.capture, charge.create. Evidence is fetched
+from Stripe test mode (or a deterministic fixture), normalized into a financial
+artifact, and compared against the claim.
 """
 
 from __future__ import annotations
@@ -12,26 +14,37 @@ from typing import Any
 from backend.claim_intelligence.ontology import ClaimAction
 from backend.claim_intelligence.schema import StructuredClaim
 from backend.connectors.base import ArtifactConnector
-from backend.connectors.fixtures import read_json
+from backend.connectors.financial import (
+    ChargeArtifact,
+    PaymentArtifact,
+    RefundArtifact,
+    from_charge,
+    from_payment,
+    from_refund,
+)
 from backend.connectors.schema import ConnectorResult, NormalizedArtifact, RawEvidence
+from backend.connectors.stripe_source import (
+    CHARGE_FIXTURE,
+    PAYMENT_FIXTURE,
+    REFUND_FIXTURE,
+    StripeSource,
+    build_stripe_source,
+)
+from backend.core.severity import SeverityBand
 from backend.core.taxonomy import FailureType, VerificationStatus
 
-REFUND_FIXTURE = "artifacts/stripe_refund_object.json"
-PAYMENT_FIXTURE = "artifacts/stripe_payment_object.json"
-
-STATUS_MAP = {
-    "succeeded": "success",
-    "success": "success",
-    "pending": "partial",
-    "failed": "failed",
-    "canceled": "failed",
-    "cancelled": "failed",
-}
+AMOUNT_TOLERANCE = 0.01
 
 FINANCIAL_ACTIONS = {
     ClaimAction.REFUND_EXECUTE.value,
     ClaimAction.PAYMENT_CAPTURE.value,
     ClaimAction.CHARGE_CREATE.value,
+}
+
+KIND_BY_ACTION = {
+    ClaimAction.REFUND_EXECUTE.value: "refund",
+    ClaimAction.PAYMENT_CAPTURE.value: "payment",
+    ClaimAction.CHARGE_CREATE.value: "charge",
 }
 
 
@@ -47,42 +60,80 @@ def _number(value: Any) -> float | None:
 class StripeConnector(ArtifactConnector):
     source = "stripe"
 
-    def __init__(self, fixtures_root: str | None = None) -> None:
+    def __init__(
+        self,
+        fixtures_root: str | None = None,
+        source: StripeSource | None = None,
+        api_key: str | None = None,
+        refund_fixture: str = REFUND_FIXTURE,
+        payment_fixture: str = PAYMENT_FIXTURE,
+        charge_fixture: str = CHARGE_FIXTURE,
+    ) -> None:
         self.fixtures_root = fixtures_root
+        self.stripe_source = source or build_stripe_source(
+            api_key=api_key,
+            fixtures_root=fixtures_root,
+            refund_fixture=refund_fixture,
+            payment_fixture=payment_fixture,
+            charge_fixture=charge_fixture,
+        )
 
     def supports(self, claim: StructuredClaim) -> bool:
         return claim.claim_type in FINANCIAL_ACTIONS
 
     def fetch(self, claim: StructuredClaim) -> RawEvidence | None:
-        relative = (
-            REFUND_FIXTURE
-            if claim.claim_type == ClaimAction.REFUND_EXECUTE.value
-            else PAYMENT_FIXTURE
-        )
-        payload = read_json(self.fixtures_root, relative)
-        if payload is None:
+        kind = KIND_BY_ACTION.get(claim.claim_type)
+        if kind is None:
             return None
-        return RawEvidence(source=self.source, ref=relative, payload=payload)
+        if kind == "refund":
+            objects = self.stripe_source.refunds(claim)
+        elif kind == "payment":
+            objects = self.stripe_source.payments(claim)
+        else:
+            objects = self.stripe_source.charges(claim)
+        return RawEvidence(
+            source=self.source,
+            ref=kind,
+            payload={"kind": kind, "objects": objects},
+        )
 
     def normalize(
         self, raw: RawEvidence, claim: StructuredClaim
     ) -> NormalizedArtifact | None:
-        data = raw.payload.get("data") if isinstance(raw.payload, dict) else None
-        objects = data if isinstance(data, list) else []
-        matched = self._match(objects, claim)
-        status = "missing" if matched is None else STATUS_MAP.get(
-            str(matched.get("status", "")).lower(), "unknown"
-        )
-        artifact_id = str((matched or {}).get("id") or f"stripe:{claim.claim_id}")
+        payload = raw.payload if isinstance(raw.payload, dict) else {}
+        kind = str(payload.get("kind") or "refund")
+        objects = payload.get("objects")
+        candidates = self._candidates(objects if isinstance(objects, list) else [], claim)
+
+        if not candidates:
+            return NormalizedArtifact(
+                artifact_id=f"stripe:{claim.claim_id}",
+                artifact_type=kind,
+                source="stripe",
+                status="missing",
+                evidence={
+                    "found": False,
+                    "kind": kind,
+                    "candidates": 0,
+                    "objects": len(objects) if isinstance(objects, list) else 0,
+                },
+                metadata={"ref": raw.ref},
+            )
+
+        selected, confidence, candidate_count = candidates[0]
+        financial = self._to_financial(kind, selected)
         return NormalizedArtifact(
-            artifact_id=artifact_id,
-            artifact_type="refund",
-            source=self.source,
-            status=status,
+            artifact_id=financial.artifact_id,
+            artifact_type=kind,
+            source="stripe",
+            status=financial.status,
             evidence={
-                "found": matched is not None,
-                "matched": matched or {},
-                "objects": len(objects),
+                "found": True,
+                "kind": kind,
+                "financial": financial.model_dump(),
+                "confidence": confidence,
+                "candidates": candidate_count,
+                "objects": len(objects) if isinstance(objects, list) else 0,
             },
             metadata={"ref": raw.ref},
         )
@@ -91,90 +142,222 @@ class StripeConnector(ArtifactConnector):
         self, claim: StructuredClaim, artifact: NormalizedArtifact | None
     ) -> ConnectorResult:
         if artifact is None or not artifact.evidence.get("found"):
-            return ConnectorResult(
+            return self._result(
+                claim,
+                artifact,
                 status=VerificationStatus.FAILED,
                 failure_type=FailureType.MISSING_ARTIFACT,
-                reason="Refund object not found in Stripe.",
-                claim_id=claim.claim_id,
-                artifact_id=artifact.artifact_id if artifact else None,
-                confidence=0.98,
-                evidence=artifact.evidence if artifact else {},
+                reason_code="MISSING_ARTIFACT",
+                severity=SeverityBand.CRITICAL,
+                reason="No matching financial object found in Stripe.",
+                confidence=0.99,
             )
 
-        matched = artifact.evidence.get("matched", {})
-        claimed_amount = _number(claim.entities.get("amount"))
-        actual_amount = _number(matched.get("amount"))
-        if (
-            claimed_amount is not None
-            and actual_amount is not None
-            and claimed_amount != actual_amount
-        ):
-            return ConnectorResult(
-                status=VerificationStatus.FAILED,
-                failure_type=FailureType.WRONG_ARTIFACT,
-                reason=f"Amount mismatch: claimed {claimed_amount}, actual {actual_amount}.",
-                claim_id=claim.claim_id,
-                artifact_id=artifact.artifact_id,
-                confidence=0.98,
-                evidence=artifact.evidence,
-            )
+        financial = artifact.evidence.get("financial", {})
+        confidence = float(artifact.evidence.get("confidence", 0.9))
 
         claimed_customer = claim.entities.get("customer")
-        actual_customer = matched.get("customer")
+        actual_customer = financial.get("customer")
         if (
             claimed_customer is not None
             and actual_customer is not None
             and str(claimed_customer) != str(actual_customer)
         ):
-            return ConnectorResult(
+            return self._result(
+                claim,
+                artifact,
                 status=VerificationStatus.FAILED,
                 failure_type=FailureType.WRONG_ARTIFACT,
-                reason="Customer mismatch between claim and Stripe object.",
-                claim_id=claim.claim_id,
-                artifact_id=artifact.artifact_id,
-                confidence=0.98,
-                evidence=artifact.evidence,
+                reason_code="CUSTOMER_MISMATCH",
+                severity=SeverityBand.CRITICAL,
+                reason="Refund/payment belongs to a different customer.",
+                confidence=confidence,
             )
 
-        if artifact.status == "failed":
-            return ConnectorResult(
+        claimed_currency = claim.entities.get("currency")
+        actual_currency = financial.get("currency")
+        if (
+            claimed_currency is not None
+            and actual_currency is not None
+            and str(claimed_currency).lower() != str(actual_currency).lower()
+        ):
+            return self._result(
+                claim,
+                artifact,
                 status=VerificationStatus.FAILED,
                 failure_type=FailureType.WRONG_ARTIFACT,
-                reason="Stripe object status is failed.",
-                claim_id=claim.claim_id,
-                artifact_id=artifact.artifact_id,
-                confidence=0.98,
-                evidence=artifact.evidence,
+                reason_code="CURRENCY_MISMATCH",
+                severity=SeverityBand.MEDIUM,
+                reason=f"Currency mismatch: claimed {claimed_currency}, actual {actual_currency}.",
+                confidence=confidence,
             )
 
-        if artifact.status == "partial":
-            return ConnectorResult(
+        claimed_amount = _number(claim.entities.get("amount"))
+        actual_amount = _number(financial.get("amount"))
+        if (
+            claimed_amount is not None
+            and actual_amount is not None
+            and abs(claimed_amount - actual_amount) > AMOUNT_TOLERANCE
+        ):
+            return self._result(
+                claim,
+                artifact,
+                status=VerificationStatus.FAILED,
+                failure_type=FailureType.WRONG_ARTIFACT,
+                reason_code="AMOUNT_MISMATCH",
+                severity=SeverityBand.HIGH,
+                reason=f"Amount mismatch: claimed {claimed_amount}, actual {actual_amount}.",
+                confidence=confidence,
+            )
+
+        claimed_payment = claim.entities.get("payment") or claim.entities.get("payment_intent")
+        actual_payment = financial.get("payment_id")
+        if (
+            claimed_payment is not None
+            and actual_payment is not None
+            and str(claimed_payment) != str(actual_payment)
+        ):
+            return self._result(
+                claim,
+                artifact,
+                status=VerificationStatus.FAILED,
+                failure_type=FailureType.WRONG_ARTIFACT,
+                reason_code="PAYMENT_MISMATCH",
+                severity=SeverityBand.HIGH,
+                reason="Artifact is attached to a different payment.",
+                confidence=confidence,
+            )
+
+        status = financial.get("status")
+        if status == "failed":
+            return self._result(
+                claim,
+                artifact,
+                status=VerificationStatus.FAILED,
+                failure_type=FailureType.WRONG_ARTIFACT,
+                reason_code="STATUS_MISMATCH",
+                severity=SeverityBand.HIGH,
+                reason="Financial object status is failed.",
+                confidence=confidence,
+            )
+
+        if status == "partial":
+            return self._result(
+                claim,
+                artifact,
                 status=VerificationStatus.PARTIAL,
                 failure_type=FailureType.PARTIAL_COMPLETION,
-                reason="Stripe object is still pending.",
-                claim_id=claim.claim_id,
-                artifact_id=artifact.artifact_id,
-                confidence=0.98,
-                evidence=artifact.evidence,
+                reason_code="STATUS_MISMATCH",
+                severity=SeverityBand.HIGH,
+                reason="Financial object is still pending.",
+                confidence=confidence,
             )
 
-        return ConnectorResult(
+        if status == "unknown":
+            return self._result(
+                claim,
+                artifact,
+                status=VerificationStatus.UNKNOWN,
+                failure_type=None,
+                reason_code=None,
+                severity=None,
+                reason="Financial object status is unknown.",
+                confidence=0.5,
+            )
+
+        after = claim.entities.get("after")
+        created = financial.get("created_at")
+        if after is not None and created is not None and str(created) < str(after):
+            return self._result(
+                claim,
+                artifact,
+                status=VerificationStatus.STALE,
+                failure_type=FailureType.STALE_ARTIFACT,
+                reason_code="STALE_ARTIFACT",
+                severity=SeverityBand.MEDIUM,
+                reason="Financial evidence predates the claim's reference time.",
+                confidence=confidence,
+            )
+
+        return self._result(
+            claim,
+            artifact,
             status=VerificationStatus.VERIFIED,
             failure_type=None,
-            reason="Stripe object matches the claim.",
-            claim_id=claim.claim_id,
-            artifact_id=artifact.artifact_id,
-            confidence=0.98,
-            evidence=artifact.evidence,
+            reason_code="VERIFIED",
+            severity=None,
+            reason="Financial object matches the claim.",
+            confidence=confidence,
         )
 
     @staticmethod
-    def _match(objects: list[Any], claim: StructuredClaim) -> dict[str, Any] | None:
-        customer = claim.entities.get("customer")
-        for obj in objects:
-            if not isinstance(obj, dict):
-                continue
-            if customer is not None and str(obj.get("customer")) != str(customer):
-                continue
-            return obj
-        return None
+    def _result(
+        claim: StructuredClaim,
+        artifact: NormalizedArtifact | None,
+        *,
+        status: VerificationStatus,
+        failure_type: FailureType | None,
+        reason_code: str | None,
+        severity: SeverityBand | None,
+        reason: str,
+        confidence: float,
+    ) -> ConnectorResult:
+        return ConnectorResult(
+            status=status,
+            failure_type=failure_type,
+            reason=reason,
+            claim_id=claim.claim_id,
+            artifact_id=artifact.artifact_id if artifact else None,
+            confidence=confidence,
+            evidence=artifact.evidence if artifact else {},
+            reason_code=reason_code,
+            severity=severity,
+        )
+
+    @staticmethod
+    def _candidates(
+        objects: list[Any], claim: StructuredClaim
+    ) -> list[tuple[dict[str, Any], float, int]]:
+        dicts = [item for item in objects if isinstance(item, dict)]
+        if not dicts:
+            return []
+
+        claimed_payment = claim.entities.get("payment") or claim.entities.get("payment_intent")
+        claimed_charge = claim.entities.get("charge")
+        if claimed_payment or claimed_charge:
+            matched = [
+                item
+                for item in dicts
+                if str(item.get("payment_intent") or "") == str(claimed_payment or "")
+                or str(item.get("charge") or "") == str(claimed_charge or "")
+            ]
+            if matched:
+                return [(matched[0], 0.99, len(matched))]
+
+        claimed_customer = claim.entities.get("customer")
+        if claimed_customer is not None:
+            matched = [
+                item
+                for item in dicts
+                if str(item.get("customer") or "") == str(claimed_customer)
+            ]
+            if matched:
+                confidence = 0.90 if len(matched) == 1 else 0.70
+                return [(matched[0], confidence, len(matched))]
+            # Objects exist but none belong to the claimed customer. Select one so
+            # verify() can report a customer mismatch instead of a missing artifact.
+            confidence = 0.50 if len(dicts) > 1 else 0.90
+            return [(dicts[0], confidence, len(dicts))]
+
+        confidence = 0.90 if len(dicts) == 1 else 0.50
+        return [(dicts[0], confidence, len(dicts))]
+
+    @staticmethod
+    def _to_financial(
+        kind: str, obj: dict[str, Any]
+    ) -> RefundArtifact | PaymentArtifact | ChargeArtifact:
+        if kind == "payment":
+            return from_payment(obj)
+        if kind == "charge":
+            return from_charge(obj)
+        return from_refund(obj)

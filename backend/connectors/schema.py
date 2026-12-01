@@ -11,6 +11,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+from backend.core.severity import SeverityBand
 from backend.core.taxonomy import FailureType, GapType, VerificationStatus
 
 
@@ -45,6 +46,8 @@ class ConnectorResult(BaseModel):
     artifact_id: str | None = None
     confidence: float = 0.0
     evidence: dict[str, Any] = Field(default_factory=dict)
+    reason_code: str | None = None
+    severity: SeverityBand | None = None
 
 
 FAILURE_TO_GAP: dict[FailureType, GapType] = {

@@ -1,0 +1,15 @@
+{
+  "id": "stripe_refund_pending",
+  "name": "Pending refund",
+  "fixture": "artifacts/stripe_refund_pending.json",
+  "claim": {
+    "claim_type": "refund.execute",
+    "entities": { "amount": 50, "currency": "usd", "customer": "123" }
+  },
+  "expected": {
+    "status": "PARTIAL",
+    "failure_type": "PARTIAL_COMPLETION",
+    "reason_code": "STATUS_MISMATCH",
+    "severity": "High"
+  }
+}

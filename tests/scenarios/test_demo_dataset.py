@@ -31,11 +31,12 @@ def test_every_trace_exists_and_has_spans() -> None:
 
 def test_scenario_files_parse() -> None:
     scenario_files = sorted((DEMO / "scenarios").glob("*/scenario.json"))
-    assert len(scenario_files) == 3
+    assert len(scenario_files) >= 3
     for scenario_file in scenario_files:
         scenario = load_json(scenario_file)
         assert scenario["id"]
-        assert (ROOT / scenario["trace"]).exists()
+        if "trace" in scenario:
+            assert (ROOT / scenario["trace"]).exists()
 
 
 def test_expected_failure_types_are_canonical() -> None:

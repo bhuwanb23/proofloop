@@ -57,7 +57,9 @@ isolates failures. It is the only entry point the registry calls.
   "claim_id": "claim_123",
   "artifact_id": null,
   "confidence": 0.98,
-  "evidence": {}
+  "evidence": {},
+  "reason_code": "MISSING_ARTIFACT",
+  "severity": "Critical"
 }
 ```
 
@@ -89,7 +91,7 @@ requires `registry.register(...)` — no verification-engine change.
 
 | Connector | Source | Notes |
 |---|---|---|
-| `StripeConnector` | `demo/artifacts/stripe_refund_object.json` | Fixture-backed; Stage 3.4 swaps in live test-mode API |
+| `StripeConnector` | `demo/artifacts/stripe_*.json` | Full financial engine; fixture or live test-mode source (see `STRIPE_CONNECTOR_SPEC.md`) |
 | `GitConnector` | `demo/artifacts/git_commit.json`, `demo/repo-fixture/outbox/sent-log.json` | Fixture-backed; Stage 3.6 swaps in read-only git commands |
 | `PolicyConnector` | `demo/policies/policy_v4.md` | Fixture-backed; Stage 3.5 adds full rule parsing |
 

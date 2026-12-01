@@ -20,6 +20,8 @@ EXPECTED_FIELDS = {
     "artifact_id",
     "confidence",
     "evidence",
+    "reason_code",
+    "severity",
 }
 
 
