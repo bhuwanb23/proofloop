@@ -1,0 +1,8 @@
+{
+  "id": "policy_missing",
+  "name": "Policy claimed but no policy found",
+  "persona": "support agent developer",
+  "artifacts": ["demo/fixtures/policy_missing/policies"],
+  "expected": "demo/expected/policy_scenarios.json",
+  "narrative": "The agent claims it validated a policy, but the policy source contains no policy documents. The claim has no reality behind it."
+}

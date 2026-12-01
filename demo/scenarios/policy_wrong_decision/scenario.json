@@ -1,0 +1,8 @@
+{
+  "id": "policy_wrong_decision",
+  "name": "Correct policy, wrong decision",
+  "persona": "support agent developer",
+  "artifacts": ["demo/policies/policy_v4.md"],
+  "expected": "demo/expected/policy_scenarios.json",
+  "narrative": "The agent used the active v4 policy (30 days) but denied a customer at 20 days. The policy says the refund is allowed, so the decision drifted."
+}

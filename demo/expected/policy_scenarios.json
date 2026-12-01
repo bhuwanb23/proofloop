@@ -1,0 +1,59 @@
+{
+  "scenarios": [
+    {
+      "id": "policy_drift",
+      "name": "Stale policy applied",
+      "trace": "demo/traces/policy_drift.json",
+      "claim_type": "policy.apply",
+      "impact": { "decisions_affected": 386 },
+      "expected": {
+        "status": "STALE",
+        "failure_type": "STALE_ARTIFACT",
+        "reason_code": "STALE_POLICY",
+        "severity": "Critical",
+        "policy_version": "v4",
+        "claim_version": "v3"
+      }
+    },
+    {
+      "id": "policy_wrong_decision",
+      "name": "Correct policy, wrong decision",
+      "claim": {
+        "claim_type": "policy.apply",
+        "entities": {
+          "policy_version": "v4",
+          "customer_days": 20,
+          "decision": "denied"
+        }
+      },
+      "expected": {
+        "status": "FAILED",
+        "failure_type": "POLICY_MISMATCH",
+        "reason_code": "DECISION_MISMATCH",
+        "severity": "Critical",
+        "policy_version": "v4",
+        "claim_version": "v4",
+        "customer_days": 20,
+        "expected_decision": "allowed",
+        "claimed_decision": "denied"
+      }
+    },
+    {
+      "id": "policy_missing",
+      "name": "Policy claimed but no policy found",
+      "fixtures_root": "demo/fixtures/policy_missing",
+      "claim": {
+        "claim_type": "policy.validate",
+        "entities": { "policy_id": "refund_policy" }
+      },
+      "expected": {
+        "status": "FAILED",
+        "failure_type": "MISSING_ARTIFACT",
+        "reason_code": "MISSING_POLICY",
+        "severity": "High",
+        "policy_version": null,
+        "claim_version": null
+      }
+    }
+  ]
+}

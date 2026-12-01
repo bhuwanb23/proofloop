@@ -1,0 +1,11 @@
+policy_id: refund_policy
+version: v4
+status: active
+effective_date: 2026-06-01
+author: Policy Team
+rules:
+  refund_window: 30 days
+  fraud_check: required
+decisions:
+  - allowed: customer_days <= 30
+  - denied: customer_days > 30

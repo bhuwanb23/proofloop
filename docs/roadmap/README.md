@@ -9,7 +9,7 @@
 | 3.2 — Claim Extraction | Complete |
 | 3.3 — Connector Framework | Complete |
 | 3.4 — Stripe Connector | Complete |
-| 3.5 — Policy Connector | Pending |
+| 3.5 — Policy Connector | Complete |
 | 3.6 — Git Connector | Pending |
 | 3.7 — Verification Engine | Pending |
 | 4 — Failure Intelligence | Pending |

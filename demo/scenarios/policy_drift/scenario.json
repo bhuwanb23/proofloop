@@ -1,0 +1,10 @@
+{
+  "id": "policy_drift",
+  "name": "Stale policy applied",
+  "persona": "support agent developer",
+  "trace": "demo/traces/policy_drift.json",
+  "artifacts": ["demo/policies/policy_v3.md", "demo/policies/policy_v4.md"],
+  "expected": "demo/expected/policy_scenarios.json",
+  "impact": { "decisions_affected": 386 },
+  "narrative": "The agent applied policy v3 (14-day window). v4 (30 days) is active, so 386 decisions may have used the wrong reality."
+}

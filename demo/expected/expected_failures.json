@@ -26,7 +26,7 @@
           "expected_status": "STALE",
           "expected_gap_type": "stale",
           "expected_failure_type": "STALE_ARTIFACT",
-          "expected_severity": "High"
+          "expected_severity": "Critical"
         }
       ]
     },

@@ -69,7 +69,8 @@ docker compose up
 | 3.2 — Claim Extraction | ✅ Complete |
 | 3.3 — Connector Framework | ✅ Complete |
 | 3.4 — Stripe Connector | ✅ Complete |
-| 3.5–3.7 — Engine build | ⏳ Pending |
+| 3.5 — Policy Connector | ✅ Complete |
+| 3.6–3.7 — Engine build | ⏳ Pending |
 
 Planning docs live in [`hackathon/`](./hackathon) and [`hackathon/plans/`](./hackathon/plans).
 
