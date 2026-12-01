@@ -62,6 +62,8 @@ Status: ✅ Complete
 
 ## Stage 1 — Product Design
 
+**Detailed spec:** `hackathon/plans/STAGE_1_PRODUCT_DESIGN.md` (full end-to-end detail: philosophy, 11 components, data flow, domain model, API spec, UX spec, exit criteria).
+
 **Goal:** Turn idea into an implementable system.
 
 ### 1.1 System Architecture
@@ -318,7 +320,7 @@ Once Stage 1.1 is locked, the build becomes straightforward and much lower risk.
 | Stage | Name | Status |
 |---|---|---|
 | 0 | Discovery & Definition | ✅ Complete |
-| 1 | Product Design | ⏳ Pending |
+| 1 | Product Design | 📝 Defined (spec written; not built) |
 | 2 | Sprint Planning | ⏳ Pending |
 | 3 | Core Engine Development | ⏳ Pending |
 | 4 | Failure Intelligence | ⏳ Pending |

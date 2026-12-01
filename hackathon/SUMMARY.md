@@ -180,7 +180,7 @@ This is stronger than "agent observability tool." The real theme is **Trust: did
 
 **Phase status:** Empathize ✅ + Define Sprint 0 ✅ + Define Sprint 1 ✅ (Pass) + Define Final ✅ + System Design v1 ✅ + Ideate ✅. Product = **Reality Verification Layer for AI Systems** (ProofLoop; codename SilentFail). Category Collapse Test: PASS. Verification sources: Stripe, Git, Policy. Failure taxonomy: 6 types. Detection: 80/20. MVP scope locked + kill list. Demo script locked (150s). Tech stack: Python/FastAPI + React + SQLite. Build order: 9 steps. Risk register: 4 risks. Ideate: 8 MVP features, 12 v2 expansions, 6 alternatives, 6 moonshots, 5 clusters. Full detail: `hackathon/IDEATE_PHASE.md`. Next: Build. Do not build yet.
 
-**Master Plan:** `hackathon/plans/PROOFLOOP_MASTER_PLAN_V1.md` (Stages 0–10; Stage 0 complete, Stages 1–10 pending).
+**Master Plan:** `hackathon/plans/PROOFLOOP_MASTER_PLAN_V1.md` (Stages 0–10; Stage 0 complete, Stage 1 defined, Stages 2–10 pending). Stage 1 detailed spec: `hackathon/plans/STAGE_1_PRODUCT_DESIGN.md`.
 
 ---
 
