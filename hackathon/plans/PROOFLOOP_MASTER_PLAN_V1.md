@@ -62,7 +62,7 @@ Status: ✅ Complete
 
 ## Stage 1 — Product Design
 
-**Detailed spec:** `hackathon/plans/STAGE_1_PRODUCT_DESIGN.md` (full end-to-end detail: philosophy, 11 components, data flow, domain model, API spec, UX spec, exit criteria).
+**Detailed specs (split by deliverable):** `hackathon/plans/stage-1/SYSTEM_ARCHITECTURE.md`, `hackathon/plans/stage-1/DOMAIN_MODEL.md`, `hackathon/plans/stage-1/API_SPEC.md`, `hackathon/plans/stage-1/UX_SPEC.md`. Index/overview: `hackathon/plans/STAGE_1_PRODUCT_DESIGN.md`.
 
 **Goal:** Turn idea into an implementable system.
 
