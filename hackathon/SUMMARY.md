@@ -1,4 +1,4 @@
-# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 (Consolidated Summary)
+# LaunchPad Hacks — Empathize + Define Sprint 0 + Define Sprint 1 + Define Final (Consolidated Summary)
 
 **Hackathon:** Hack4TodayOrg LaunchPad Hacks (open-ended, student), deadline Dec 4, 2026.
 **Phases covered:** Empathize (complete) + Define Sprint 0 (complete). No building yet.
@@ -178,4 +178,47 @@ This is stronger than "agent observability tool." The real theme is **Trust: did
 
 **Fallback if build risk is a concern: LaunchGuard AI (C)** — highest buildability, clearest checks, lowest technical risk.
 
-**Phase status:** Empathize (complete) + Define Sprint 0 (complete) + Define Sprint 1 (complete). Deliverables: 78 pain points (50+ ✓), 22 opportunities (20+ ✓), 10 clusters ✓, 3 super-clusters ✓, 5 directions ✓, 3 friction narratives ✓, Define Sprint 0 ✓, Define Sprint 1 (thesis, category, 10s diff, reality-verification model, magical demo, kill list, reality distortion map, one metric) ✓. Full Define Sprint 1 detail: `hackathon/DEFINE_SPRINT_1.md`. Next: Define Final → PRD → MVP Scope Lock → System Design → Build. Do not build yet.
+**Phase status:** Empathize (complete) + Define Sprint 0 (complete) + Define Sprint 1 (Pass ✅) + Define Final (complete). Product renamed: SilentFail → MVP codename only; product = **Reality Verification Layer for AI Systems** (ProofLoop). Category Collapse Test: PASS. Verification sources locked: Stripe, Git, Policy Docs. Failure taxonomy: 6 types. Detection engine: 80/20 rules/LLM. MVP scope locked + kill list. Demo script locked (150s). Technical assumptions set. PRD v1 written. Full detail: `hackathon/DEFINE_FINAL.md`. Next: System Design → Build. Do not build yet.
+
+---
+
+# PART 4 — DEFINE FINAL (summary)
+
+## Verdict
+Define Sprint 1 Pass ✅. SilentFail retired as product name → MVP codename only. Product = Reality Verification Layer for AI Systems. Category Collapse Test: PASS.
+
+## Verification Sources (MVP)
+Stripe (refund/charge/payment claims), Git (file-modification claims), Policy Documents (policy-version claims). Deferred to v2: DB rows, email delivery, webhook outcomes, filesystem.
+
+## Failure Taxonomy (6)
+Missing Artifact, Wrong Artifact, Stale Artifact, Partial Completion, Policy Mismatch, State Drift.
+
+## Detection Engine
+80% rules + 20% LLM (rules for precision/auditability, LLM for semantic mismatch + fix suggestions).
+
+## Fix Handoff Scope
+No auto-fix in MVP. Provides Suggested Fix, Suggested File, Suggested Prompt, Suggested Patch (preview-only).
+
+## Demo Dataset (3 failures)
+A: Refund claim mismatch (money) → Missing Artifact. B: Email sent claim mismatch (communication) → Missing/Partial. C: Wrong policy version (policy) → Stale/Policy Mismatch.
+
+## Product Naming
+RealityCheck/ClaimGuard/Veritas taken. **Recommendation for judges: ProofLoop** (available, evokes the loop). Backup: TruthLayer. Internal codename: SilentFail.
+
+## MVP Scope Lock
+IN: trace ingest + 3 artifact sources, claim extraction, verification engine, failure-mode grouping/ranking, evidence panel, suggested fix, before/after run, CLI + single-page UI, 3-failure demo dataset. OUT (kill list): observability dashboard, tracing explorer, analytics suite, eval platform, agent framework, generic proxy, multi-tenant billing, 440-check audit, chat-with-traces, auto-fix.
+
+## Demo Script Lock (150s)
+0–20s Problem → 20–50s Failure → 50–90s Detection → 90–120s Fix → 120–150s Verification.
+
+## Technical Assumptions
+Python/FastAPI or Next.js (decide in System Design); LLM via provider API (rules-first); SQLite (hackathon); Stripe test mode, local git, versioned policy markdown; JSON trace format; no auth/multi-tenancy in MVP; reproducible local demo <5 min.
+
+## PRD v1 (summary)
+Product ProofLoop (codename SilentFail) — Reality Verification Layer. Target: AI builders/devs running agents in prod. Core job: proof of success without manual checking. Core flow: ingest → extract claims → verify → rank → evidence → suggest fix → re-run → before/after. Success metric: silent failures prevented before customer discovery; failure-rate drop; time-to-detect. Non-goals: kill list. Full PRD detail in `hackathon/DEFINE_FINAL.md`.
+
+## Probability Split (post Define Final)
+Reality Verification Layer (SilentFail MVP) 70% | LaunchGuard AI 25% | CostLens 5%.
+
+## Next
+Define Final complete → System Design → Build. Do not build yet.
