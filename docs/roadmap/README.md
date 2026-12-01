@@ -7,7 +7,7 @@
 | 2 — Sprint Planning | Defined |
 | 3.1 — Project Setup | Complete |
 | 3.2 — Claim Extraction | Complete |
-| 3.3 — Connector Framework | Pending |
+| 3.3 — Connector Framework | Complete |
 | 3.4 — Stripe Connector | Pending |
 | 3.5 — Policy Connector | Pending |
 | 3.6 — Git Connector | Pending |

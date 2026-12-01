@@ -10,6 +10,8 @@ It is a modular monolith: one FastAPI backend, one Next.js frontend, SQLite stor
 and three artifact connectors (Stripe, Git, Policy). The verification core is
 deterministic; the LLM only summarizes and suggests.
 
+Connector framework: [`CONNECTOR_FRAMEWORK.md`](./CONNECTOR_FRAMEWORK.md).
+
 Full spec: [`hackathon/plans/stage-1/SYSTEM_ARCHITECTURE.md`](../../hackathon/plans/stage-1/SYSTEM_ARCHITECTURE.md).
 
 ## Component map (code)
