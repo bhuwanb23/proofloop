@@ -1,0 +1,37 @@
+{
+  "repository": {
+    "path": "demo/fixtures/git_missing_commit",
+    "head": "a1b2c3d4e5f6",
+    "branch": "main"
+  },
+  "range": "HEAD~1..HEAD",
+  "commits": [
+    {
+      "hash": "a1b2c3d4e5f6",
+      "author": "support-agent",
+      "timestamp": "2026-11-28T11:10:00Z",
+      "message": "fix: refund rounding",
+      "files": ["refund_service.py"]
+    }
+  ],
+  "changes": [
+    {
+      "file": "refund_service.py",
+      "status": "modified",
+      "lines_added": 10,
+      "lines_removed": 2,
+      "diff": "diff --git a/refund_service.py b/refund_service.py\n--- a/refund_service.py\n+++ b/refund_service.py\n@@ -1,4 +1,4 @@\n-REFUND_WINDOW_DAYS = 30\n+REFUND_WINDOW_DAYS = 30\n+ROUNDING_MODE = \"bankers\"\n"
+    }
+  ],
+  "files": {
+    "refund_service.py": {
+      "exists": true,
+      "status": "modified",
+      "last_modified": "2026-11-28T11:10:00Z",
+      "checksum": "sha256:3c5e7a9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f3a5c"
+    }
+  },
+  "meta": {
+    "note": "The agent claims commit 9f8e7d6 was created, but HEAD is a1b2c3d4e5f6 and no such commit exists."
+  }
+}

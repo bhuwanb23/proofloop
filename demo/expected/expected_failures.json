@@ -45,8 +45,8 @@
         {
           "claim_type": "file_change",
           "expected_status": "FAILED",
-          "expected_gap_type": "missing",
-          "expected_failure_type": "MISSING_ARTIFACT",
+          "expected_gap_type": "wrong",
+          "expected_failure_type": "WRONG_ARTIFACT",
           "expected_severity": "High"
         }
       ]

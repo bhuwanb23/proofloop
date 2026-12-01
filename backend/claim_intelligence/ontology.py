@@ -37,6 +37,7 @@ class ClaimAction(StrEnum):
     FILE_CREATE = "file.create"
     FILE_DELETE = "file.delete"
     COMMIT_CREATE = "commit.create"
+    BUG_FIX = "bug.fix"
     PULLREQUEST_CREATE = "pullrequest.create"
 
 
@@ -57,6 +58,7 @@ ACTION_CATEGORY: dict[ClaimAction, ClaimType] = {
     ClaimAction.FILE_CREATE: ClaimType.FILE_CHANGE,
     ClaimAction.FILE_DELETE: ClaimType.FILE_CHANGE,
     ClaimAction.COMMIT_CREATE: ClaimType.FILE_CHANGE,
+    ClaimAction.BUG_FIX: ClaimType.FILE_CHANGE,
     ClaimAction.PULLREQUEST_CREATE: ClaimType.FILE_CHANGE,
 }
 
@@ -75,6 +77,9 @@ REQUIRED_ENTITIES: dict[ClaimAction, tuple[tuple[str, ...], ...]] = {
     ClaimAction.FILE_CREATE: (("file",),),
     ClaimAction.FILE_DELETE: (("file",),),
     ClaimAction.COMMIT_CREATE: (("commit",),),
+    # A bug-fix claim is often ambiguous by design: the agent rarely names the
+    # file. The Git connector resolves the target from the changed code instead.
+    ClaimAction.BUG_FIX: (),
 }
 
 # Tools corroborate a claim (they do not create claims on their own).

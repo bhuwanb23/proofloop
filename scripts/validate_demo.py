@@ -51,6 +51,23 @@ def main() -> int:
         except json.JSONDecodeError as exc:
             errors.append(f"invalid JSON in {scenario_file}: {exc}")
 
+    for expected_file in ("stripe_scenarios.json", "policy_scenarios.json", "git_scenarios.json"):
+        path = DEMO / "expected" / expected_file
+        if not path.exists():
+            errors.append(f"missing {path}")
+            continue
+        try:
+            payload = load_json(path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"invalid JSON in {path}: {exc}")
+            continue
+        for scenario in payload.get("scenarios", []):
+            root = scenario.get("fixtures_root")
+            if root and not (ROOT / root).exists():
+                errors.append(
+                    f"missing fixture root for {scenario.get('id')}: {root}"
+                )
+
     if errors:
         print("Demo dataset validation failed:")
         for error in errors:

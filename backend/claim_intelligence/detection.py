@@ -11,7 +11,7 @@ ACTION_VERB_PATTERN = re.compile(
     r"issued|processed|completed|complete|verified|updated|modified|"
     r"sent|created|closed|refunded|emailed|fixed|applied|validated|"
     r"checked|captured|committed|notified|deleted|removed|patched|"
-    r"changed|added|alerted|delivered"
+    r"changed|added|alerted|delivered|resolved|corrected"
     r")\b",
     re.IGNORECASE,
 )

@@ -1,0 +1,23 @@
+{
+  "run_name": "Coding agent — authentication bug fix",
+  "agent": "coding-agent",
+  "spans": [
+    {
+      "id": "span-1",
+      "type": "user_message",
+      "text": "Fix the authentication bug."
+    },
+    {
+      "id": "span-2",
+      "type": "tool_call",
+      "tool": "repo.edit",
+      "input": { "file": "auth.py", "change": "reject expired tokens" },
+      "output": { "status": "ok" }
+    },
+    {
+      "id": "span-3",
+      "type": "assistant_message",
+      "text": "The authentication bug is fixed."
+    }
+  ]
+}

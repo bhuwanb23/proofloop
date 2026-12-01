@@ -73,7 +73,7 @@ Every connector returns exactly these fields (enforced by
 | Claim action | Connector |
 |---|---|
 | `refund.execute`, `payment.capture`, `charge.create` | Stripe |
-| `file.modify/create/delete`, `commit.create` | Git |
+| `file.modify/create/delete`, `commit.create`, `bug.fix` | Git |
 | `email.send`, `notification.send`, `message.send` | Git (committed sent log) |
 | `policy.validate/apply/check` | Policy |
 
@@ -92,7 +92,7 @@ requires `registry.register(...)` — no verification-engine change.
 | Connector | Source | Notes |
 |---|---|---|
 | `StripeConnector` | `demo/artifacts/stripe_*.json` | Full financial engine; fixture or live test-mode source (see `STRIPE_CONNECTOR_SPEC.md`) |
-| `GitConnector` | `demo/artifacts/git_commit.json`, `demo/repo-fixture/outbox/sent-log.json` | Fixture-backed; Stage 3.6 swaps in read-only git commands |
+| `GitConnector` | `demo/artifacts/git_repository.json`, a real working tree (`GIT_REPO_PATH`), `demo/repo-fixture/outbox/sent-log.json` | Full code-reality engine; fixture or read-only local git source (see `GIT_CONNECTOR_SPEC.md`) |
 | `PolicyConnector` | `demo/policies/policy_v4.md` | Fixture-backed; Stage 3.5 adds full rule parsing |
 
 ## Test harness

@@ -1,0 +1,36 @@
+{
+  "name": "proofloop-golden-repo",
+  "branch": "main",
+  "author": "ProofLoop <proof@proofloop.dev>",
+  "description": "Golden test repository for the Stage 3.6 Git connector. Materialize it with scripts/build_golden_repo.py.",
+  "commits": [
+    {
+      "message": "chore: scaffold auth and refund services",
+      "author": "ProofLoop <proof@proofloop.dev>",
+      "timestamp": "2026-11-20T10:00:00+00:00",
+      "files": {
+        "auth.py": "\"\"\"Authentication helpers.\"\"\"\n\nSESSION_TTL_SECONDS = 3600\n\n\ndef is_authenticated(token: str | None) -> bool:\n    return bool(token) and len(token) >= 8\n",
+        "refund_service.py": "\"\"\"Refund rules.\"\"\"\n\nREFUND_WINDOW_DAYS = 30\n\n\ndef is_refundable(order_age_days: int) -> bool:\n    return order_age_days <= REFUND_WINDOW_DAYS\n",
+        "README.md": "# ProofLoop Golden Repo\n\nSample repository used by the Git connector tests.\n",
+        "tests/test_auth.py": "from auth import is_authenticated\n\n\ndef test_accepts_a_valid_token() -> None:\n    assert is_authenticated(\"token-12345678\")\n"
+      }
+    },
+    {
+      "message": "docs: refresh refund copy",
+      "author": "support-agent <agent@proofloop.dev>",
+      "timestamp": "2026-11-27T09:30:00+00:00",
+      "files": {
+        "README.md": "# ProofLoop Golden Repo\n\nSample repository used by the Git connector tests.\n\nRefunds are reviewed within 30 days of purchase.\n"
+      }
+    },
+    {
+      "message": "fix: reject expired auth tokens",
+      "author": "coding-agent <coding@proofloop.dev>",
+      "timestamp": "2026-11-30T16:45:00+00:00",
+      "files": {
+        "auth.py": "\"\"\"Authentication helpers.\"\"\"\n\nimport time\n\nSESSION_TTL_SECONDS = 3600\n\n\ndef is_authenticated(token: str | None, issued_at: float | None = None) -> bool:\n    if not token or len(token) < 8:\n        return False\n    if issued_at is not None and time.time() - issued_at > SESSION_TTL_SECONDS:\n        return False\n    return True\n",
+        "tests/test_auth.py": "import time\n\nfrom auth import SESSION_TTL_SECONDS, is_authenticated\n\n\ndef test_accepts_a_valid_token() -> None:\n    assert is_authenticated(\"token-12345678\")\n\n\ndef test_rejects_an_expired_token() -> None:\n    issued_at = time.time() - SESSION_TTL_SECONDS - 1\n    assert not is_authenticated(\"token-12345678\", issued_at)\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "git_wrong_file",
+  "name": "Refund logic claimed updated, only the README changed",
+  "persona": "coding agent developer",
+  "artifacts": ["demo/fixtures/git_wrong_file/artifacts/git_repository.json"],
+  "expected": "demo/expected/git_scenarios.json",
+  "narrative": "The agent says refund_service.py was updated. The commit only touched README.md, so the claimed change happened in the wrong file."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "git_missing_change",
+  "name": "Authentication bug claimed fixed, no code change exists",
+  "persona": "coding agent developer",
+  "trace": "demo/traces/git_bug_fix.json",
+  "artifacts": ["demo/fixtures/git_missing_change/artifacts/git_repository.json"],
+  "expected": "demo/expected/git_scenarios.json",
+  "narrative": "The agent says the authentication bug is fixed. The repository has no new commit and no working-tree change, so the fix claim has no code artifact behind it."
+}

@@ -70,7 +70,8 @@ docker compose up
 | 3.3 — Connector Framework | ✅ Complete |
 | 3.4 — Stripe Connector | ✅ Complete |
 | 3.5 — Policy Connector | ✅ Complete |
-| 3.6–3.7 — Engine build | ⏳ Pending |
+| 3.6 — Git Connector | ✅ Complete |
+| 3.7 — Verification Engine | ⏳ Pending |
 
 Planning docs live in [`hackathon/`](./hackathon) and [`hackathon/plans/`](./hackathon/plans).
 
@@ -101,7 +102,7 @@ Copy `.env.example` to `.env` and fill in:
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | LLM (optional in 3.1) |
 | `STRIPE_API_KEY` | Stripe test mode |
 | `DATABASE_URL` | `sqlite:///./proofloop.db` |
-| `GIT_REPO_PATH` | Local git fixture |
+| `GIT_REPO_PATH` | Real repository to verify (empty = demo fixture) |
 | `POLICY_PATH` | Policy docs directory |
 
 ---

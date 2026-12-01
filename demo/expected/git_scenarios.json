@@ -1,0 +1,49 @@
+{
+  "scenarios": [
+    {
+      "id": "git_missing_change",
+      "trace": "demo/traces/git_bug_fix.json",
+      "claim_type": "bug.fix",
+      "fixtures_root": "demo/fixtures/git_missing_change",
+      "expected": {
+        "status": "FAILED",
+        "failure_type": "MISSING_ARTIFACT",
+        "reason_code": "MISSING_CODE_CHANGE",
+        "severity": "Critical",
+        "confidence": 0.99
+      }
+    },
+    {
+      "id": "git_wrong_file",
+      "claim": {
+        "claim_type": "file.modify",
+        "entities": { "file": "refund_service.py" },
+        "text": "Updated refund_service.py."
+      },
+      "fixtures_root": "demo/fixtures/git_wrong_file",
+      "expected": {
+        "status": "FAILED",
+        "failure_type": "WRONG_ARTIFACT",
+        "reason_code": "WRONG_FILE",
+        "severity": "High",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "git_missing_commit",
+      "claim": {
+        "claim_type": "commit.create",
+        "entities": { "commit": "9f8e7d6" },
+        "text": "Committed the fix as commit 9f8e7d6."
+      },
+      "fixtures_root": "demo/fixtures/git_missing_commit",
+      "expected": {
+        "status": "FAILED",
+        "failure_type": "MISSING_ARTIFACT",
+        "reason_code": "COMMIT_NOT_FOUND",
+        "severity": "High",
+        "confidence": 0.99
+      }
+    }
+  ]
+}

@@ -24,7 +24,7 @@ CASES = [
         "git_claim_failure.json",
         {
             ("email.send", "FAILED", "MISSING_ARTIFACT"),
-            ("file.modify", "FAILED", "MISSING_ARTIFACT"),
+            ("file.modify", "FAILED", "WRONG_ARTIFACT"),
         },
     ),
 ]

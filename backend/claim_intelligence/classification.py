@@ -8,7 +8,19 @@ from __future__ import annotations
 
 import re
 
+from backend.claim_intelligence.entity_extraction import FILE_RE
 from backend.claim_intelligence.ontology import ClaimAction
+
+# A bug-fix claim names a defect, not a file: "Authentication bug fixed."
+# When the clause also names a concrete file ("fixed the bug in auth.py") the
+# file rules below win, because that claim is verifiable against that file.
+BUG_FIX_RE = re.compile(
+    r"\b(?:bug|issue|defect|error|crash|regression|vulnerability)\b"
+    r"[^.]{0,40}\b(?:is\s+|was\s+|has\s+been\s+)?(?:fixed|resolved|corrected|patched)\b"
+    r"|\b(?:fixed|resolved|corrected|patched)\b"
+    r"[^.]{0,40}\b(?:bug|issue|defect|error|crash|regression|vulnerability)\b",
+    re.IGNORECASE,
+)
 
 # Ordered: the first match wins. More specific actions come first.
 RULES: list[tuple[ClaimAction, re.Pattern[str]]] = [
@@ -98,6 +110,8 @@ RULES: list[tuple[ClaimAction, re.Pattern[str]]] = [
 
 def classify(clause: str) -> ClaimAction | None:
     """Return the canonical action for a clause, or None if unknown."""
+    if BUG_FIX_RE.search(clause) and not FILE_RE.search(clause):
+        return ClaimAction.BUG_FIX
     for action, pattern in RULES:
         if pattern.search(clause):
             return action
