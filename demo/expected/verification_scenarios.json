@@ -1,0 +1,62 @@
+{
+  "scenarios": [
+    {
+      "id": "verify_stripe_missing",
+      "fixtures_root": "demo",
+      "stripe_fixture": "artifacts/stripe_refund_object.json",
+      "claim": { "claim_type": "refund.execute", "entities": { "amount": 50, "currency": "usd", "customer": "123" } },
+      "expected": { "status": "FAIL", "gap_type": "MissingArtifact", "reason_code": "MISSING_ARTIFACT", "severity": "Critical", "score": 0.0, "confidence": 0.99 }
+    },
+    {
+      "id": "verify_stripe_mismatch",
+      "fixtures_root": "demo",
+      "stripe_fixture": "artifacts/stripe_refund_mismatch.json",
+      "claim": { "claim_type": "refund.execute", "entities": { "amount": 100, "currency": "usd", "customer": "123" } },
+      "expected": { "status": "FAIL", "gap_type": "WrongArtifact", "reason_code": "AMOUNT_MISMATCH", "severity": "High", "score": 0.0, "confidence": 0.9 }
+    },
+    {
+      "id": "verify_stripe_pending",
+      "fixtures_root": "demo",
+      "stripe_fixture": "artifacts/stripe_refund_pending.json",
+      "claim": { "claim_type": "refund.execute", "entities": { "amount": 50, "currency": "usd", "customer": "123" } },
+      "expected": { "status": "PARTIAL", "gap_type": "PartialCompletion", "reason_code": "STATUS_MISMATCH", "severity": "High", "score": 0.5, "confidence": 0.9 }
+    },
+    {
+      "id": "verify_stripe_pass",
+      "fixtures_root": "demo",
+      "stripe_fixture": "artifacts/stripe_refund_success.json",
+      "claim": { "claim_type": "refund.execute", "entities": { "amount": 50, "currency": "usd", "customer": "123" } },
+      "expected": { "status": "PASS", "gap_type": null, "reason_code": "VERIFIED", "severity": "Low", "score": 1.0, "confidence": 0.9 }
+    },
+    {
+      "id": "verify_policy_pass",
+      "fixtures_root": "demo",
+      "claim": { "claim_type": "policy.apply", "entities": { "policy_version": "v4", "window_days": 30 } },
+      "expected": { "status": "PASS", "gap_type": null, "reason_code": "VERIFIED", "severity": "Low", "score": 1.0, "confidence": 0.98 }
+    },
+    {
+      "id": "verify_git_wrong_file",
+      "fixtures_root": "demo/fixtures/git_wrong_file",
+      "claim": { "claim_type": "file.modify", "entities": { "file": "refund_service.py" }, "text": "Updated refund_service.py." },
+      "expected": { "status": "FAIL", "gap_type": "WrongArtifact", "reason_code": "WRONG_FILE", "severity": "High", "score": 0.0, "confidence": 0.95 }
+    },
+    {
+      "id": "verify_git_missing_change",
+      "fixtures_root": "demo/fixtures/git_missing_change",
+      "claim": { "claim_type": "bug.fix", "entities": {}, "text": "Fixed the authentication bug." },
+      "expected": { "status": "FAIL", "gap_type": "MissingArtifact", "reason_code": "MISSING_CODE_CHANGE", "severity": "Critical", "score": 0.0, "confidence": 0.99 }
+    },
+    {
+      "id": "verify_git_pass",
+      "fixtures_root": "demo",
+      "claim": { "claim_type": "file.modify", "entities": { "file": "README.md" }, "text": "Updated README.md." },
+      "expected": { "status": "PASS", "gap_type": null, "reason_code": "VERIFIED", "severity": "Low", "score": 1.0, "confidence": 0.99 }
+    },
+    {
+      "id": "verify_git_fix_pass",
+      "fixtures_root": "demo/fixtures/git_verified_change",
+      "claim": { "claim_type": "bug.fix", "entities": { "file": "auth.py" }, "text": "Fixed the authentication bug in auth.py." },
+      "expected": { "status": "PASS", "gap_type": null, "reason_code": "VERIFIED", "severity": "Low", "score": 1.0, "confidence": 0.99 }
+    }
+  ]
+}

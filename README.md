@@ -71,7 +71,7 @@ docker compose up
 | 3.4 — Stripe Connector | ✅ Complete |
 | 3.5 — Policy Connector | ✅ Complete |
 | 3.6 — Git Connector | ✅ Complete |
-| 3.7 — Verification Engine | ⏳ Pending |
+| 3.7 — Verification Engine | ✅ Complete |
 
 Planning docs live in [`hackathon/`](./hackathon) and [`hackathon/plans/`](./hackathon/plans).
 

@@ -51,7 +51,12 @@ def main() -> int:
         except json.JSONDecodeError as exc:
             errors.append(f"invalid JSON in {scenario_file}: {exc}")
 
-    for expected_file in ("stripe_scenarios.json", "policy_scenarios.json", "git_scenarios.json"):
+    for expected_file in (
+        "stripe_scenarios.json",
+        "policy_scenarios.json",
+        "git_scenarios.json",
+        "verification_scenarios.json",
+    ):
         path = DEMO / "expected" / expected_file
         if not path.exists():
             errors.append(f"missing {path}")

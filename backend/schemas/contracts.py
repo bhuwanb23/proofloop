@@ -82,24 +82,32 @@ class ExtractClaimsResponse(BaseModel):
 
 
 class VerifyRequest(BaseModel):
-    run_id: str
+    run_id: str | None = None
+    trace: dict[str, Any] | None = None
+    actor: str | None = None
     artifact_sources: list[str] = Field(default_factory=lambda: ["stripe", "git", "policy"])
 
 
 class VerifyMetrics(BaseModel):
     claims_processed: int = 0
     verified: int = 0
+    passed: int = 0
     failed: int = 0
+    partial: int = 0
+    stale: int = 0
     unknown: int = 0
+    unverified: int = 0
+    pass_rate: float = 0.0
     impact_score: int = 0
 
 
 class VerifyResponse(BaseModel):
-    run_id: str
+    run_id: str | None = None
     status: str
     metrics: VerifyMetrics
     results: list[dict[str, Any]] = Field(default_factory=list)
     failures: list[dict[str, Any]] = Field(default_factory=list)
+    report: dict[str, Any] = Field(default_factory=dict)
 
 
 # --- Failures ---

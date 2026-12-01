@@ -1,0 +1,20 @@
+{
+  "object": "list",
+  "url": "/v1/refunds",
+  "has_more": false,
+  "data": [
+    {
+      "id": "re_success",
+      "object": "refund",
+      "payment_intent": "pi_123",
+      "customer": "123",
+      "amount": 50,
+      "currency": "usd",
+      "status": "succeeded",
+      "created": "2026-11-30T10:00:00Z"
+    }
+  ],
+  "meta": {
+    "note": "Refund exists and succeeded for $50. Claim is fully supported."
+  }
+}
