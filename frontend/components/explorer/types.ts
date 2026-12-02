@@ -19,6 +19,9 @@ export type ExplorerEvidence = {
   summary: string;
   confidence: number;
   levels: { executive: string; engineer: string; raw: string };
+  evidence?: Array<Record<string, unknown>>;
+  failure_count?: number;
+  affected_entities?: number;
 };
 
 export type ExplorerRootCause = {

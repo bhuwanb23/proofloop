@@ -1,5 +1,5 @@
 {
-  "run_name": "Support agent — policy application (after fix)",
+  "run_name": "Support agent - policy application (after fix)",
   "agent": "support-agent",
   "spans": [
     {

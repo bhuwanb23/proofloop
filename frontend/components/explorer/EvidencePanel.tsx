@@ -1,5 +1,7 @@
+import Link from "next/link";
+
 import type { ExplorerEvidence } from "@/components/explorer/types";
-import { CheckIcon, CopyIcon } from "@/components/dashboard/icons";
+import { ArrowRightIcon, CheckIcon, CopyIcon } from "@/components/dashboard/icons";
 
 function display(value: unknown) {
   if (value === null || value === undefined) return "None";
@@ -7,7 +9,13 @@ function display(value: unknown) {
   return String(value);
 }
 
-export function EvidencePanel({ evidence }: { evidence: ExplorerEvidence }) {
+export function EvidencePanel({
+  evidence,
+  clusterId,
+}: {
+  evidence: ExplorerEvidence;
+  clusterId: string;
+}) {
   return (
     <section className="rounded-3xl border border-white/5 bg-white/[0.02] p-5 sm:p-6">
       <div className="flex items-center gap-2">
@@ -55,9 +63,18 @@ export function EvidencePanel({ evidence }: { evidence: ExplorerEvidence }) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-start gap-2 rounded-2xl border border-white/5 bg-slate-950/60 p-3 text-[11px] text-slate-400">
-        <CopyIcon className="mt-0.5 size-3 shrink-0 text-slate-500" />
-        {evidence.summary}
+      <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/5 bg-slate-950/60 p-3 text-[11px] text-slate-400">
+        <div className="flex items-start gap-2">
+          <CopyIcon className="mt-0.5 size-3 shrink-0 text-slate-500" />
+          {evidence.summary}
+        </div>
+        <Link
+          href={`/evidence/${encodeURIComponent(clusterId)}`}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 font-medium text-slate-300 transition hover:bg-white/5"
+        >
+          View evidence
+          <ArrowRightIcon className="size-3" />
+        </Link>
       </div>
     </section>
   );

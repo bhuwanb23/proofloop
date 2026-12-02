@@ -100,7 +100,7 @@ export default function FailureExplorerPage() {
           <div className="space-y-5 lg:col-span-3">
             <ImpactPanel cluster={cluster} />
             <RootCauseSnapshot rootCause={root_cause} />
-            <EvidencePanel evidence={evidence} />
+            <EvidencePanel evidence={evidence} clusterId={cluster.cluster_id} />
             <ExamplesPanel examples={examples} />
           </div>
 
