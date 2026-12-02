@@ -106,7 +106,10 @@ export default function FailureExplorerPage() {
 
           <div className="space-y-5 lg:col-span-2">
             <TimelinePanel timeline={timeline} />
-            <ExplorerFixPanel recommendation={recommendation} />
+            <ExplorerFixPanel
+              recommendation={recommendation}
+              clusterId={cluster.cluster_id}
+            />
             <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-5 text-[11px] leading-relaxed text-slate-500">
               Investigation starts with meaning: failure mode → root cause →
               evidence → representative examples. Raw spans and logs stay out of

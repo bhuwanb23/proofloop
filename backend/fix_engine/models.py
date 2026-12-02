@@ -11,6 +11,12 @@ class AlternativeFix(BaseModel):
     confidence: float
 
 
+class FixLocation(BaseModel):
+    location: str
+    confidence: float
+    reason: str
+
+
 class FixRecommendation(BaseModel):
     recommendation_id: str
     cluster_id: str
@@ -29,3 +35,7 @@ class FixRecommendation(BaseModel):
     patch_label: str = "Suggested Patch (Not Verified) - Review Before Applying"
     verification_steps: list[str] = Field(default_factory=list)
     alternatives: list[AlternativeFix] = Field(default_factory=list)
+    locations: list[FixLocation] = Field(default_factory=list)
+    implementation_risk: str = "Low"
+    blast_radius: str = "Limited"
+    estimated_effort: str = "15 minutes"

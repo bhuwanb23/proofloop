@@ -1,10 +1,14 @@
+import Link from "next/link";
+
 import type { ExplorerRecommendation } from "@/components/explorer/types";
 import { ArrowRightIcon, CheckIcon, WrenchIcon } from "@/components/dashboard/icons";
 
 export function ExplorerFixPanel({
   recommendation,
+  clusterId,
 }: {
   recommendation: ExplorerRecommendation;
+  clusterId: string;
 }) {
   return (
     <section className="rounded-3xl border border-blue-500/10 bg-gradient-to-br from-blue-950/20 via-slate-950 to-slate-950 p-5 sm:p-6">
@@ -47,13 +51,13 @@ export function ExplorerFixPanel({
         ))}
       </div>
 
-      <button
-        type="button"
+      <Link
+        href={`/fixes/${encodeURIComponent(clusterId)}`}
         className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-500 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400"
       >
         View full remediation
         <ArrowRightIcon className="size-3.5" />
-      </button>
+      </Link>
     </section>
   );
 }

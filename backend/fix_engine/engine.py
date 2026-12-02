@@ -8,7 +8,7 @@ from backend.clustering.models import FailureCluster
 from backend.evidence_builder.models import EvidencePacket
 from backend.fix_engine.catalog import PRIORITY_BY_SEVERITY, TEMPLATES
 from backend.fix_engine.location import discover_location
-from backend.fix_engine.models import AlternativeFix, FixRecommendation
+from backend.fix_engine.models import AlternativeFix, FixLocation, FixRecommendation
 from backend.fix_engine.patch import PATCH_LABEL, build_patch
 from backend.fix_engine.ranking import rank_alternatives
 from backend.fix_engine.strategy import select_strategy
@@ -58,6 +58,14 @@ class FixRecommendationEngine:
             AlternativeFix(title=t, location=loc, confidence=conf)
             for (t, loc, conf) in template.get("alternatives", [])
         ])
+        locations = [
+            FixLocation(location=loc, confidence=conf, reason=reason)
+            for (loc, conf, reason) in template.get("locations", [(location, 0.90, "Primary candidate location.")])
+        ]
+        locations.sort(key=lambda item: -item.confidence)
+        implementation_risk, blast_radius, estimated_effort = template.get(
+            "risk", ("Medium", "Limited", "30 minutes")
+        )
 
         observed = ""
         if evidence is not None:
@@ -97,4 +105,8 @@ class FixRecommendationEngine:
             patch_label=PATCH_LABEL,
             verification_steps=steps,
             alternatives=alts,
+            locations=locations,
+            implementation_risk=implementation_risk,
+            blast_radius=blast_radius,
+            estimated_effort=estimated_effort,
         )

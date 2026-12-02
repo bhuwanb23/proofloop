@@ -63,6 +63,13 @@ export function EvidenceViewerHeader({
           <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-slate-300">
             {cluster.affected_entities.toLocaleString()} affected
           </span>
+          <Link
+            href={`/fixes/${encodeURIComponent(cluster.cluster_id)}`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-blue-500 px-3 py-1.5 font-semibold text-white transition hover:bg-blue-400"
+          >
+            View fix
+            <ArrowRightIcon className="size-3" />
+          </Link>
         </div>
       </div>
     </section>

@@ -26,6 +26,12 @@ TEMPLATES: dict[str, dict] = {
             ("Update policy mapping configuration", "config/policy.yaml", 0.61),
         ],
         "goal": "Always load the active policy version.",
+        "locations": [
+            ("services/policy_loader.py", 0.97, "Contains policy version resolution logic."),
+            ("services/refund_engine.py", 0.82, "Consumes resolved policy decisions."),
+            ("config/policy.yaml", 0.74, "Declares the policy source mapping."),
+        ],
+        "risk": ("Low", "Limited", "15 minutes"),
     },
     "MISSING_ARTIFACT": {
         "title": "Move confirmation message after successful persistence",
@@ -40,6 +46,11 @@ TEMPLATES: dict[str, dict] = {
             ("Restore Stripe integration flow", "integrations/stripe_client.py", 0.70),
         ],
         "goal": "Only confirm after the artifact is persisted.",
+        "locations": [
+            ("services/refund_service.py", 0.94, "Owns refund confirmation and persistence order."),
+            ("integrations/stripe_client.py", 0.72, "Handles refund persistence."),
+        ],
+        "risk": ("Medium", "Limited", "30 minutes"),
     },
     "WRONG_FILE": {
         "title": "Restrict file modifications to the intended auth module",
@@ -54,6 +65,11 @@ TEMPLATES: dict[str, dict] = {
             ("Fix file-selection logic", "services/file_selector.py", 0.75),
         ],
         "goal": "Modify the correct target file.",
+        "locations": [
+            ("services/auth_service.py", 0.95, "Should receive the auth change."),
+            ("services/file_selector.py", 0.75, "Chooses the target file."),
+        ],
+        "risk": ("Low", "Limited", "10 minutes"),
     },
     "MISSING_CODE_CHANGE": {
         "title": "Implement the claimed fix in the repository",
@@ -65,6 +81,10 @@ TEMPLATES: dict[str, dict] = {
         ],
         "alternatives": [],
         "goal": "Land the claimed code change.",
+        "locations": [
+            ("src/", 0.90, "Claimed fix location is unspecified."),
+        ],
+        "risk": ("High", "Broad", "1 hour"),
     },
     "NOTIFICATION_NOT_FOUND": {
         "title": "Restore notification delivery pipeline",
@@ -76,5 +96,9 @@ TEMPLATES: dict[str, dict] = {
         ],
         "alternatives": [],
         "goal": "Deliver the claimed notification.",
+        "locations": [
+            ("services/notification_service.py", 0.96, "Owns notification delivery."),
+        ],
+        "risk": ("Medium", "Limited", "20 minutes"),
     },
 }

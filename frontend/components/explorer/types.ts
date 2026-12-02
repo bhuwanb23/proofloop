@@ -38,11 +38,19 @@ export type ExplorerRecommendation = {
   recommendation_id: string;
   title: string;
   location: string;
+  location_confidence?: number;
   confidence: number;
   priority: string;
+  prompt: string;
   patch_preview: string;
   patch_label: string;
   verification_steps: string[];
+  alternative_fixes?: Array<{ title: string; location: string; confidence: number }>;
+  alternatives?: Array<{ title: string; location: string; confidence: number }>;
+  locations?: Array<{ location: string; confidence: number; reason: string }>;
+  implementation_risk?: string;
+  blast_radius?: string;
+  estimated_effort?: string;
 };
 
 export type ExplorerExample = {
