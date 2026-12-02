@@ -15,11 +15,17 @@ class FixRecommendation(BaseModel):
     recommendation_id: str
     cluster_id: str
     priority: str
+    strategy: str = "Code Fix"
     title: str
     root_cause: str
     location: str
+    location_confidence: float = 0.0
     confidence: float
+    confidence_band: str = "High"
+    definitive: bool = True
+    label: str = "Recommended Fix"
     prompt: str
     patch_preview: str
+    patch_label: str = "Suggested Patch (Not Verified) - Review Before Applying"
     verification_steps: list[str] = Field(default_factory=list)
     alternatives: list[AlternativeFix] = Field(default_factory=list)

@@ -7,12 +7,25 @@ import hashlib
 from backend.clustering.models import FailureCluster
 from backend.evidence_builder.models import EvidencePacket
 from backend.fix_engine.catalog import PRIORITY_BY_SEVERITY, TEMPLATES
+from backend.fix_engine.location import discover_location
 from backend.fix_engine.models import AlternativeFix, FixRecommendation
+from backend.fix_engine.patch import PATCH_LABEL, build_patch
+from backend.fix_engine.ranking import rank_alternatives
+from backend.fix_engine.strategy import select_strategy
+from backend.fix_engine.verification import build_verification_steps
 from backend.root_cause.models import RootCauseReport
 
 
 def _priority(cluster: FailureCluster) -> str:
     return PRIORITY_BY_SEVERITY.get(cluster.severity, "MEDIUM")
+
+
+def _confidence_band(confidence: float) -> str:
+    if confidence >= 0.90:
+        return "High"
+    if confidence >= 0.70:
+        return "Medium"
+    return "Low"
 
 
 class FixRecommendationEngine:
@@ -33,16 +46,19 @@ class FixRecommendationEngine:
         })
 
         title = template["title"]
-        location = template["location"]
-        patch = template["patch"]
-        steps = list(template["verification"])
+        location, location_confidence = discover_location(reason)
+        if location == "unknown":
+            location = template.get("location", "src/")
+        patch = build_patch(template["patch"])
+        steps = build_verification_steps(reason)
         goal = template["goal"]
-        alts = [
+        strategy = select_strategy(root_cause)
+
+        alts = rank_alternatives([
             AlternativeFix(title=t, location=loc, confidence=conf)
             for (t, loc, conf) in template.get("alternatives", [])
-        ]
+        ])
 
-        # Prompt generation.
         observed = ""
         if evidence is not None:
             observed = evidence.summary
@@ -57,18 +73,28 @@ class FixRecommendationEngine:
             f"Add regression test.\n"
         )
 
+        confidence = root_cause.confidence
+        definitive = confidence >= 0.70
+        label = "Recommended Fix" if definitive else "Possible Fix"
+
         rec_id = "fix_" + hashlib.sha1(cluster.cluster_id.encode()).hexdigest()[:12]
 
         return FixRecommendation(
             recommendation_id=rec_id,
             cluster_id=cluster.cluster_id,
             priority=_priority(cluster),
+            strategy=strategy,
             title=title,
             root_cause=root_cause.description,
             location=location,
-            confidence=root_cause.confidence,
+            location_confidence=location_confidence,
+            confidence=confidence,
+            confidence_band=_confidence_band(confidence),
+            definitive=definitive,
+            label=label,
             prompt=prompt,
             patch_preview=patch,
+            patch_label=PATCH_LABEL,
             verification_steps=steps,
             alternatives=alts,
         )

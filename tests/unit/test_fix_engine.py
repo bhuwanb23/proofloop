@@ -28,6 +28,9 @@ def test_policy_drift_fix_recommendation() -> None:
     assert rec.priority == "HIGH"
     assert rec.location == "services/policy_loader.py"
     assert "policy_loader" in rec.location
+    assert rec.strategy == "Policy Fix"
+    assert rec.patch_label
+    assert rec.location_confidence >= 0.9
     assert rec.patch_preview
     assert rec.verification_steps
     assert "Problem:" in rec.prompt
