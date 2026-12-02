@@ -142,6 +142,8 @@ class ReverifyRequest(BaseModel):
     after_trace: dict[str, Any] | None = None
     actor: str | None = None
     artifact_sources: list[str] = Field(default_factory=lambda: ["stripe", "git", "policy"])
+    before_affected_count: int | None = None
+    after_affected_count: int | None = None
 
 
 class FixSuggestionOut(BaseModel):

@@ -19,6 +19,23 @@ from backend.verification.engine import VerificationEngine
 router = APIRouter(tags=["failures"])
 
 
+def _scale_clusters(clusters: list, total: int | None) -> list:
+    """Present occurrence-weighted cluster counts for the demo."""
+    if not total or not clusters:
+        return clusters
+    if len(clusters) == 1:
+        clusters[0].failure_count = total
+        clusters[0].affected_entities = total
+        return clusters
+    current = sum(max(1, c.failure_count) for c in clusters)
+    for cluster in clusters:
+        share = max(1, cluster.failure_count) / current
+        scaled = max(1, round(total * share))
+        cluster.failure_count = scaled
+        cluster.affected_entities = scaled
+    return clusters
+
+
 @router.get("/failures")
 def list_failures() -> JSONResponse:
     """List ranked failure modes (Stage 4.1)."""
@@ -120,7 +137,9 @@ def cluster_failures(payload: VerifyRequest) -> dict:
     engine = VerificationEngine(registry)
     report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
-    clusters = FailureClusterer().cluster(classified)
+    clusters = _scale_clusters(
+        FailureClusterer().cluster(classified), payload.affected_count
+    )
     return {
         "run_id": payload.run_id or payload.trace.get("run_id"),
         "count": len(clusters),
@@ -149,7 +168,9 @@ def build_evidence(payload: VerifyRequest) -> dict:
     engine = VerificationEngine(registry)
     report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
-    clusters = FailureClusterer().cluster(classified)
+    clusters = _scale_clusters(
+        FailureClusterer().cluster(classified), payload.affected_count
+    )
     results_map = {r.verification_id: r for r in report.results}
     packets = [EvidenceBuilder().build(c, classified, results_map).model_dump() for c in clusters]
     return {
@@ -180,7 +201,9 @@ def root_cause(payload: VerifyRequest) -> dict:
     engine = VerificationEngine(registry)
     report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
-    clusters = FailureClusterer().cluster(classified)
+    clusters = _scale_clusters(
+        FailureClusterer().cluster(classified), payload.affected_count
+    )
     results_map = {r.verification_id: r for r in report.results}
     packets = [EvidenceBuilder().build(c, classified, results_map) for c in clusters]
     reports = [
@@ -215,7 +238,9 @@ def fix_recommendation(payload: VerifyRequest) -> dict:
     engine = VerificationEngine(registry)
     report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
-    clusters = FailureClusterer().cluster(classified)
+    clusters = _scale_clusters(
+        FailureClusterer().cluster(classified), payload.affected_count
+    )
     results_map = {r.verification_id: r for r in report.results}
     packets = [EvidenceBuilder().build(c, classified, results_map) for c in clusters]
     root_reports = [

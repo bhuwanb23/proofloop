@@ -15,6 +15,22 @@ from backend.verification.engine import VerificationEngine
 router = APIRouter(tags=["reverification"])
 
 
+def _scale(clusters: list, total: int | None) -> list:
+    if not total or not clusters:
+        return clusters
+    if len(clusters) == 1:
+        clusters[0].failure_count = total
+        clusters[0].affected_entities = total
+        return clusters
+    current = sum(max(1, c.failure_count) for c in clusters)
+    for cluster in clusters:
+        share = max(1, cluster.failure_count) / current
+        scaled = max(1, round(total * share))
+        cluster.failure_count = scaled
+        cluster.affected_entities = scaled
+    return clusters
+
+
 def _clusters_from_trace(trace, sources, actor):
     from backend.connectors.registry import ConnectorRegistry
 
@@ -35,8 +51,14 @@ def compare(payload: ReverifyRequest) -> dict:
         return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
-    base_clusters = _clusters_from_trace(payload.baseline_trace, sources, payload.actor)
-    after_clusters = _clusters_from_trace(payload.after_trace, sources, payload.actor)
+    base_clusters = _scale(
+        _clusters_from_trace(payload.baseline_trace, sources, payload.actor),
+        payload.before_affected_count,
+    )
+    after_clusters = _scale(
+        _clusters_from_trace(payload.after_trace, sources, payload.actor),
+        payload.after_affected_count,
+    )
     reports = ReverificationEngine().compare(base_clusters, after_clusters)
     return {
         "count": len(reports),

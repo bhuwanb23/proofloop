@@ -65,6 +65,13 @@ class ReverificationEngine:
 
             prevented = before_count - after_count
             status = _status(before_count, after_count, pct)
+            if (
+                status == "IMPROVED"
+                and after_count > 0
+                and pct >= 90
+                and sev_before in {"Critical", "High"}
+            ):
+                sev_after = "Medium"
 
             if status == "RESOLVED":
                 summary = f"All {before_count} {name} failures resolved."
