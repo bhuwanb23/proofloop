@@ -137,6 +137,13 @@ class FailureDetail(FailureSummary):
 # --- Fixes ---
 
 
+class ReverifyRequest(BaseModel):
+    baseline_trace: dict[str, Any] | None = None
+    after_trace: dict[str, Any] | None = None
+    actor: str | None = None
+    artifact_sources: list[str] = Field(default_factory=lambda: ["stripe", "git", "policy"])
+
+
 class FixSuggestionOut(BaseModel):
     fix_id: str
     explanation: str
