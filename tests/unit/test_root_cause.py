@@ -59,3 +59,27 @@ def test_deterministic() -> None:
     a = RootCauseGenerator().generate(cluster=clusters[0], evidence=packets[0], failure=classified[0]).model_dump()
     b = RootCauseGenerator().generate(cluster=clusters[0], evidence=packets[0], failure=classified[0]).model_dump()
     assert a == b
+
+
+def test_low_confidence_labeled_possible() -> None:
+    from backend.clustering.models import FailureCluster
+    from backend.core.severity import SeverityBand
+    from backend.core.taxonomy import FailureType
+    from backend.root_cause import RootCauseGenerator
+
+    cluster = FailureCluster(
+        cluster_id="cluster_x",
+        name="Unknown Pattern",
+        failure_type=FailureType.STATE_DRIFT,
+        source="unknown",
+        reason_code="UNKNOWN_REASON",
+        failure_count=2,
+        severity=SeverityBand.LOW,
+        severity_score=10,
+        affected_entities=2,
+        root_cause="unknown",
+    )
+    rc = RootCauseGenerator().generate(cluster=cluster, evidence=None, failure=None)
+    assert rc.confidence < 0.60
+    assert rc.definitive is False
+    assert rc.label == "Possible Cause"

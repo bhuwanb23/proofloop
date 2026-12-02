@@ -28,6 +28,8 @@ class RootCauseReport(BaseModel):
     description: str
     confidence: float
     confidence_band: str
+    definitive: bool = True
+    label: str = "Root Cause"
     evidence_summary: str
     investigation_trail: list[str] = Field(default_factory=list)
     candidates: list[RootCauseCandidate] = Field(default_factory=list)

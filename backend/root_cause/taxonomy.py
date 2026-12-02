@@ -52,4 +52,4 @@ def category_for(reason_code: str | None, source: str) -> str:
 
 
 def confidence_for(reason_code: str | None) -> float:
-    return CONFIDENCE_BY_REASON.get(reason_code or "", 0.85)
+    return CONFIDENCE_BY_REASON.get(reason_code or "", 0.55)

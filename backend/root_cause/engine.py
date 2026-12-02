@@ -7,8 +7,10 @@ import hashlib
 from backend.clustering.models import FailureCluster
 from backend.evidence_builder.models import EvidencePacket
 from backend.failure_intelligence.models import ClassifiedFailure
+from backend.root_cause.analyzer import analyze_pattern
 from backend.root_cause.descriptions import build_description
 from backend.root_cause.models import RootCauseCandidate, RootCauseReport
+from backend.root_cause.ranking import rank_candidates
 from backend.root_cause.taxonomy import category_for, confidence_for
 
 ALTERNATIVES: dict[str, list[tuple[str, str, float]]] = {
@@ -37,7 +39,10 @@ ALTERNATIVES: dict[str, list[tuple[str, str, float]]] = {
 
 
 def _candidates(reason_code: str | None, category: str, confidence: float) -> list[RootCauseCandidate]:
-    alts = ALTERNATIVES.get(reason_code or "", [(category, "Likely cause identified", confidence)])
+    alts = ALTERNATIVES.get(
+        reason_code or "",
+        [(category, "Likely cause identified", confidence), ("Configuration", "Configuration review required", 0.45)],
+    )
     result: list[RootCauseCandidate] = []
     for cat, desc, score in alts:
         result.append(RootCauseCandidate(category=cat, description=desc, score=score))
@@ -74,6 +79,9 @@ class RootCauseGenerator:
             candidates[0].description = description
             candidates[0].category = category
             candidates[0].score = confidence
+        candidates = rank_candidates(candidates)
+
+        analyze_pattern(cluster, evidence)
 
         trail: list[str] = []
         trail.append(f"Observed: {cluster.failure_count} failures.")
@@ -93,6 +101,9 @@ class RootCauseGenerator:
 
         rc_id = "rc_" + hashlib.sha1(cluster.cluster_id.encode()).hexdigest()[:12]
 
+        definitive = confidence >= 0.60
+        label = "Root Cause" if definitive else "Possible Cause"
+
         return RootCauseReport(
             root_cause_id=rc_id,
             cluster_id=cluster.cluster_id,
@@ -100,6 +111,8 @@ class RootCauseGenerator:
             description=description,
             confidence=confidence,
             confidence_band=_confidence_band(confidence),
+            definitive=definitive,
+            label=label,
             evidence_summary=evidence_summary,
             investigation_trail=trail,
             candidates=candidates,
