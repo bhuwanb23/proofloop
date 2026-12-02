@@ -1,6 +1,8 @@
 export type Cluster = {
   cluster_id: string;
   name: string;
+  failure_type?: string;
+  source?: string;
   failure_count: number;
   severity: string;
   affected_entities: number;

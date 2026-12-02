@@ -88,6 +88,7 @@ class VerifyRequest(BaseModel):
     artifact_sources: list[str] = Field(default_factory=lambda: ["stripe", "git", "policy"])
     affected_count: int | None = None
     occurrence_count: int | None = None
+    cluster_id: str | None = None
 
 
 class VerifyMetrics(BaseModel):

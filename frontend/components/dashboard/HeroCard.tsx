@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { Cluster, RootCause } from "@/components/dashboard/types";
 import { severityTone } from "@/components/dashboard/types";
 import { AlertIcon, ClockIcon } from "@/components/dashboard/icons";
@@ -94,6 +96,15 @@ export function HeroCard({
               <ClockIcon className="size-3.5" />
               Detected just now
             </span>
+            {cluster && (
+              <Link
+                href={`/failures/${encodeURIComponent(cluster.cluster_id)}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-red-400/20 bg-red-500/10 px-3 py-1.5 font-medium text-red-200 transition hover:border-red-400/40 hover:bg-red-500/20"
+              >
+                Investigate
+                <span aria-hidden>→</span>
+              </Link>
+            )}
           </div>
         </div>
 

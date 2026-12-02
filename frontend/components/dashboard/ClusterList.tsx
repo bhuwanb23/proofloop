@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { Cluster } from "@/components/dashboard/types";
 import { severityTone } from "@/components/dashboard/types";
 import { ChevronIcon, LayersIcon } from "@/components/dashboard/icons";
@@ -22,10 +24,11 @@ export function ClusterList({ clusters }: { clusters: Cluster[] }) {
         {clusters.map((c, index) => {
           const tone = severityTone(c.severity);
           return (
-            <li
-              key={c.cluster_id}
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition hover:border-white/10 hover:bg-white/[0.04]"
-            >
+            <li key={c.cluster_id}>
+              <Link
+                href={`/failures/${encodeURIComponent(c.cluster_id)}`}
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition hover:border-white/10 hover:bg-white/[0.04]"
+              >
               <div className="flex min-w-0 items-center gap-3">
                 <div className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/5 bg-slate-950 text-xs font-semibold text-slate-400">
                   {String(index + 1).padStart(2, "0")}
@@ -49,6 +52,7 @@ export function ClusterList({ clusters }: { clusters: Cluster[] }) {
                 </span>
                 <ChevronIcon className="size-4 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-slate-300" />
               </div>
+              </Link>
             </li>
           );
         })}

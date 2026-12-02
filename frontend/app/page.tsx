@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { ClusterList } from "@/components/dashboard/ClusterList";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { FilterBar, type FilterState } from "@/components/dashboard/FilterBar";
 import { FixCard } from "@/components/dashboard/FixCard";
 import { HeroCard } from "@/components/dashboard/HeroCard";
 import { ImprovementCard } from "@/components/dashboard/ImprovementCard";
@@ -46,6 +47,11 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [filters, setFilters] = useState<FilterState>({
+    search: "",
+    severity: "all",
+    connector: "all",
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -141,6 +147,25 @@ export default function DashboardPage() {
   }
 
   const { clusters, rootCauses, recommendations, reports } = data;
+  const connectors = Array.from(
+    new Set(
+      clusters
+        .map((c) => c.failure_type)
+        .filter((value): value is string => Boolean(value)),
+    ),
+  );
+  const visibleClusters = clusters.filter((c) => {
+    const matchesSearch = filters.search
+      ? `${c.name} ${c.root_cause} ${c.failure_type}`
+          .toLowerCase()
+          .includes(filters.search.toLowerCase())
+      : true;
+    const matchesSeverity =
+      filters.severity === "all" || c.severity === filters.severity;
+    const matchesConnector =
+      filters.connector === "all" || c.failure_type === filters.connector;
+    return matchesSearch && matchesSeverity && matchesConnector;
+  });
   const top = metrics.top;
   const rootCause = rootCauses[0];
   const recommendation = recommendations[0];
@@ -194,7 +219,12 @@ export default function DashboardPage() {
 
         <div className="grid gap-5 lg:grid-cols-5">
           <div className="space-y-5 lg:col-span-3">
-            <ClusterList clusters={clusters} />
+            <FilterBar
+              value={filters}
+              onChange={setFilters}
+              connectors={connectors}
+            />
+            <ClusterList clusters={visibleClusters} />
             <ImprovementCard report={report} />
           </div>
 
