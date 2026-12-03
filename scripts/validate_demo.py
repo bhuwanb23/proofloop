@@ -329,6 +329,28 @@ def validate_stage_8_1() -> list[str]:
 
 
 
+def validate_stage_8_2() -> list[str]:
+    """Validate the Stage 8.2 E2E testing contract."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    required = (
+        "E2E_TEST_PLAN.md",
+        "GOLDEN_SCENARIOS.md",
+        "NAVIGATION_TEST_MATRIX.md",
+        "DATA_CONSISTENCY_CHECKS.md",
+        "PERFORMANCE_REPORT.md",
+        "GO_NO_GO_REPORT.md",
+    )
+    for name in required:
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 8.2 doc {name}")
+    go = docs_dir / "GO_NO_GO_REPORT.md"
+    if go.is_file() and "GO" not in go.read_text(encoding="utf-8"):
+        errors.append("GO_NO_GO_REPORT.md missing GO decision")
+    return errors
+
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -394,6 +416,7 @@ def main() -> int:
     errors.extend(validate_stage_7_3())
     errors.extend(validate_stage_7_4())
     errors.extend(validate_stage_8_1())
+    errors.extend(validate_stage_8_2())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -409,7 +432,8 @@ def main() -> int:
         f"{script.get('total_seconds')}-second Stage 7.2 script, "
         f"Stage 7.3 demo environment, "
         f"Stage 7.4 judge scenario, "
-        f"Stage 8.1 internal testing."
+        f"Stage 8.1 internal testing, "
+        f"Stage 8.2 E2E testing."
     )
     return 0
 
