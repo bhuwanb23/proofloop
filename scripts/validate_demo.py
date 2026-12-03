@@ -304,6 +304,31 @@ def validate_stage_7_4() -> list[str]:
 
 
 
+def validate_stage_8_1() -> list[str]:
+    """Validate the Stage 8.1 internal testing contract."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    required = (
+        "INTERNAL_TEST_PLAN.md",
+        "EXPECTED_OUTPUTS.md",
+        "TEST_DATA_MATRIX.md",
+        "FAILURE_INJECTION_PLAN.md",
+        "DEMO_VALIDATION_CHECKLIST.md",
+        "SIGN_OFF_REPORT.md",
+    )
+    for name in required:
+        p = docs_dir / name
+        if not p.exists():
+            errors.append(f"missing Stage 8.1 doc {name}")
+    if not (docs_dir / "SIGN_OFF_REPORT.md").exists():
+        return errors
+    signoff = (docs_dir / "SIGN_OFF_REPORT.md").read_text(encoding="utf-8")
+    if "GO" not in signoff:
+        errors.append("SIGN_OFF_REPORT.md missing GO decision")
+    return errors
+
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -368,6 +393,7 @@ def main() -> int:
     errors.extend(script_errors)
     errors.extend(validate_stage_7_3())
     errors.extend(validate_stage_7_4())
+    errors.extend(validate_stage_8_1())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -382,7 +408,8 @@ def main() -> int:
         f"{len(STAGE_7_1)} Stage 7.1 scenarios, "
         f"{script.get('total_seconds')}-second Stage 7.2 script, "
         f"Stage 7.3 demo environment, "
-        f"Stage 7.4 judge scenario."
+        f"Stage 7.4 judge scenario, "
+        f"Stage 8.1 internal testing."
     )
     return 0
 
