@@ -261,6 +261,49 @@ def validate_stage_7_3() -> list[str]:
 
 
 
+def validate_stage_7_4() -> list[str]:
+    """Validate the Stage 7.4 judge scenario contract."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    required = (
+        "JUDGE_PLAYBOOK.md",
+        "DEMO_SCORECARD.md",
+        "OBJECTION_HANDLING.md",
+        "30_SECOND_PITCH.md",
+        "150_SECOND_SCRIPT.md",
+        "HOSTILE_QA.md",
+    )
+    for name in required:
+        path = docs_dir / name
+        if not path.exists():
+            errors.append(f"missing Stage 7.4 doc {name}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if name == "30_SECOND_PITCH.md":
+            for fragment in ("It finds AI failures before customers do", "shows why they happened", "proves the fix worked"):
+                if fragment not in text:
+                    errors.append(f"30_SECOND_PITCH.md missing: {fragment}")
+        if name == "OBJECTION_HANDLING.md":
+            if "Why not LangSmith?" not in text:
+                errors.append("OBJECTION_HANDLING.md missing LangSmith question")
+            if "records traces" not in text.lower():
+                errors.append("OBJECTION_HANDLING.md missing LangSmith answer")
+        if name == "JUDGE_PLAYBOOK.md":
+            for label in ("Judge A", "Judge B", "Judge C", "Judge D"):
+                if label not in text:
+                    errors.append(f"JUDGE_PLAYBOOK.md missing {label}")
+            if "Minimum 10 full demo runs" not in text:
+                errors.append("JUDGE_PLAYBOOK.md missing rehearsal minimum")
+        if name == "DEMO_SCORECARD.md":
+            if "45+/50" not in text:
+                errors.append("DEMO_SCORECARD.md missing score target")
+        if name == "HOSTILE_QA.md":
+            if "This is like LangSmith." not in text:
+                errors.append("HOSTILE_QA.md missing LangSmith hostile scenario")
+    return errors
+
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -324,6 +367,7 @@ def main() -> int:
     script_errors, script = validate_stage_7_2()
     errors.extend(script_errors)
     errors.extend(validate_stage_7_3())
+    errors.extend(validate_stage_7_4())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -337,7 +381,8 @@ def main() -> int:
         f"{expected.get('expected_failure_modes')} failure modes, "
         f"{len(STAGE_7_1)} Stage 7.1 scenarios, "
         f"{script.get('total_seconds')}-second Stage 7.2 script, "
-        f"Stage 7.3 demo environment."
+        f"Stage 7.3 demo environment, "
+        f"Stage 7.4 judge scenario."
     )
     return 0
 
