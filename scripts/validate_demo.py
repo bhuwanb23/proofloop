@@ -351,6 +351,42 @@ def validate_stage_8_2() -> list[str]:
 
 
 
+def validate_stage_8_3() -> list[str]:
+    """Validate the Stage 8.3 judge testing / UAT contract."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    required = (
+        "JUDGE_TEST_PLAN.md",
+        "COMPREHENSION_SCORECARD.md",
+        "CONFUSION_LOG.md",
+        "MESSAGING_FIXES.md",
+        "TEST_REPORT.md",
+    )
+    for name in required:
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 8.3 doc {name}")
+    plan = docs_dir / "JUDGE_TEST_PLAN.md"
+    if plan.is_file():
+        text = plan.read_text(encoding="utf-8")
+        for fragment in ("Group A", "Group B", "Group C", "30 seconds", "LangSmith Test", "Memory Test", "80%"):
+            if fragment not in text:
+                errors.append(f"JUDGE_TEST_PLAN.md missing: {fragment}")
+    scorecard = docs_dir / "COMPREHENSION_SCORECARD.md"
+    if scorecard.is_file():
+        text = scorecard.read_text(encoding="utf-8")
+        if "/50" not in text:
+            errors.append("COMPREHENSION_SCORECARD.md missing /50")
+        if "45+" not in text:
+            errors.append("COMPREHENSION_SCORECARD.md missing 45+ target")
+    report = docs_dir / "TEST_REPORT.md"
+    if report.is_file():
+        text = report.read_text(encoding="utf-8")
+        if "PENDING" not in text and "IN PROGRESS" not in text:
+            errors.append("TEST_REPORT.md missing pending status")
+    return errors
+
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -417,6 +453,7 @@ def main() -> int:
     errors.extend(validate_stage_7_4())
     errors.extend(validate_stage_8_1())
     errors.extend(validate_stage_8_2())
+    errors.extend(validate_stage_8_3())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -433,7 +470,8 @@ def main() -> int:
         f"Stage 7.3 demo environment, "
         f"Stage 7.4 judge scenario, "
         f"Stage 8.1 internal testing, "
-        f"Stage 8.2 E2E testing."
+        f"Stage 8.2 E2E testing, "
+        f"Stage 8.3 judge testing."
     )
     return 0
 
