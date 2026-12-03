@@ -351,6 +351,41 @@ def validate_stage_8_2() -> list[str]:
 
 
 
+def validate_stage_9_2() -> list[str]:
+    """Validate the Stage 9.2 curated screenshot pack."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    for name in ("SCREENSHOT_PACK.md", "SCREENSHOTS.md", "SCREENSHOT_SPEC.md"):
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 9.2 doc {name}")
+    screenshots = (
+        "01-dashboard-hero.png",
+        "02-evidence-view.png",
+        "03-root-cause.png",
+        "04-fix-panel.png",
+        "05-before-after.png",
+    )
+    for name in screenshots:
+        if not (DEMO / "screenshots" / name).is_file():
+            errors.append(f"missing Stage 9.2 screenshot {name}")
+    return errors
+
+
+def validate_stage_9_3() -> list[str]:
+    """Validate the Stage 9.3 demo video spec."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    for name in ("DEMO_VIDEO_SPEC.md", "VIDEO_SPEC.md", "DEMO_VIDEO.md"):
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 9.3 doc {name}")
+    manifest = DEMO / "video" / "manifest.json"
+    if not manifest.is_file():
+        errors.append(f"missing {manifest}")
+    if not (DEMO / "video" / "demo_backup.mp4").is_file():
+        errors.append("missing Stage 9.3 demo video")
+    return errors
+
+
 def validate_stage_9_1() -> list[str]:
     """Validate the Stage 9.1 hackathon narrative contract."""
     errors: list[str] = []
@@ -514,6 +549,8 @@ def main() -> int:
     errors.extend(validate_stage_8_3())
     errors.extend(validate_stage_8_4())
     errors.extend(validate_stage_9_1())
+    errors.extend(validate_stage_9_2())
+    errors.extend(validate_stage_9_3())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -533,7 +570,9 @@ def main() -> int:
         f"Stage 8.2 E2E testing, "
         f"Stage 8.3 judge testing, "
         f"Stage 8.4 scope cleanup, "
-        f"Stage 9.1 hackathon narrative."
+        f"Stage 9.1 hackathon narrative, "
+        f"Stage 9.2 screenshot pack, "
+        f"Stage 9.3 demo video."
     )
     return 0
 
