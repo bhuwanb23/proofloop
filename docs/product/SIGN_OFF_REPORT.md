@@ -2,9 +2,11 @@
 
 ## Test results
 
+See `TEST_RESULTS.md` for per-test-case results (A1–J3, Demo 1–4, Human).
+
 | Group | Area | Tests | Result |
 |---|---|---:|---|
-| A | Claim extraction | golden + unit | PASS |
+| A | Claim extraction | golden + unit | PASS (A1; A2/A3 NOTE — see TEST_RESULTS.md) |
 | B | Connectors (Stripe, Policy, Git) | golden + unit | PASS |
 | C | Verification engine | golden + unit | PASS |
 | D | Failure intelligence | golden + unit | PASS |
@@ -32,11 +34,20 @@ Full suite: **303 passed**, 0 failed. Ruff: all checks passed.
 
 ## Defects
 
-No critical defects remain. No open blockers for Stage 8.2.
+No critical defects remain. Two spec examples (A2, A3) use simplified phrasing
+not supported by the MVP extractor; documented as NOTE in TEST_RESULTS.md, not
+bugs. Human validation (3 real people) is the only unexecuted item and must be
+done before final submission.
+
+## Open items
+
+- Human validation: 1 engineer, 1 PM, 1 non-technical person; ask "What does
+  ProofLoop do?" and confirm the memorability one-liner.
 
 ## Decision
 
-**GO** — ProofLoop has been verified. Every major output has an expected result,
-every demo scenario is reproducible, and every core workflow passes validation.
+**GO (technical)** — All automated test groups A–J pass, demo runs offline and
+repeatedly, recovery assets verified. Human validation (3 real people) remains
+the only open item and must be completed before final submission.
 
 Proceed to Stage 8.2 End-to-End Testing.

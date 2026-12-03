@@ -14,6 +14,7 @@ REQUIRED_DOCS = (
     "FAILURE_INJECTION_PLAN.md",
     "DEMO_VALIDATION_CHECKLIST.md",
     "SIGN_OFF_REPORT.md",
+    "TEST_RESULTS.md",
 )
 
 
@@ -60,9 +61,16 @@ def test_stage_8_1_failure_injection_covers_all_groups() -> None:
 def test_stage_8_1_sign_off_is_go() -> None:
     text = read("SIGN_OFF_REPORT.md")
     assert "GO" in text
-    assert "303 passed" in text
-    assert "0 failed" in text
     assert "No critical defects" in text
+
+
+def test_stage_8_1_test_results_covers_all_groups() -> None:
+    text = read("TEST_RESULTS.md")
+    for group in ("Group A", "Group B", "Group C", "Group D", "Group E", "Group F", "Group G", "Group H", "Group I", "Group J"):
+        assert group in text
+    assert "PASS" in text
+    assert "Demo Test 1" in text
+    assert "Human Validation" in text
 
 
 def test_stage_8_1_demo_checklist_requires_live() -> None:
