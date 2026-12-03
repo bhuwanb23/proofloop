@@ -11,3 +11,7 @@
 **Act 5 — ProofLoop verifies improvement.** 386 → 16, 95.8% improvement, 370 customer failures prevented.
 
 The two supporting stories: refund missing (87 → 2, 97.7%) and email mismatch (52 → 5, 90.4%).
+
+This is the story, not the performance. The canonical 150-second timing, screen
+order and closing line live in [DEMO_SCRIPT_SPEC.md](./DEMO_SCRIPT_SPEC.md) and
+`demo/script/demo_script.json`.

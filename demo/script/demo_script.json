@@ -1,0 +1,308 @@
+{
+  "version": "Stage 7.2",
+  "generated_for": "150-second hackathon demo script",
+  "deterministic": true,
+  "featured_scenario": "scenario_b_policy_drift",
+  "failure_mode": "Policy Drift",
+  "total_seconds": 150,
+  "hard_limit_seconds": 180,
+  "closing_line": "ProofLoop catches AI failures before your customers do.",
+  "success_definition": "A judge remembers exactly one thing: ProofLoop catches AI failures before customers do.",
+  "locked_metrics": {
+    "success_rate_percent": 97,
+    "affected_customers": 386,
+    "after_failures": 16,
+    "improvement_percent": 95.8,
+    "customer_failures_prevented": 370,
+    "policy_versions": ["v3", "v4"],
+    "evidence_effective_date": "November 15"
+  },
+  "acts": [
+    {
+      "id": "hook",
+      "name": "The Hook",
+      "start_seconds": 0,
+      "end_seconds": 20,
+      "duration_seconds": 20,
+      "goal": "Create pain",
+      "screens": ["customer_complaint"],
+      "on_screen": [
+        "Customer email: \"I was told refunds are only available for 14 days, but your policy says 30.\""
+      ],
+      "narration": [
+        {
+          "at_seconds": 0,
+          "line": "Your AI support agent handles thousands of customer requests every day."
+        },
+        {
+          "at_seconds": 4,
+          "line": "Everything looks healthy. Success rate is 97%."
+        },
+        {
+          "at_seconds": 8,
+          "line": "Then a customer sends this."
+        },
+        {
+          "at_seconds": 14,
+          "line": "The customer found the failure first. That's the problem."
+        }
+      ],
+      "pauses": [{ "at_seconds": 12, "seconds": 2 }],
+      "audience_reaction": "Yep. I've seen that happen.",
+      "avoid": ["dashboard", "architecture", "introduction slide"]
+    },
+    {
+      "id": "problem_discovery",
+      "name": "Problem Discovery",
+      "start_seconds": 20,
+      "end_seconds": 45,
+      "duration_seconds": 25,
+      "goal": "Show the hidden failure",
+      "screens": ["dashboard"],
+      "on_screen": [
+        "Policy Drift",
+        "386 Customers Affected",
+        "Critical",
+        "98% Confidence"
+      ],
+      "narration": [
+        {
+          "at_seconds": 20,
+          "line": "ProofLoop analyzes AI actions and verifies them against reality."
+        },
+        {
+          "at_seconds": 26,
+          "line": "It immediately detected a critical failure mode affecting 386 customers."
+        },
+        {
+          "at_seconds": 33,
+          "line": "Policy Drift."
+        }
+      ],
+      "pauses": [{ "at_seconds": 38, "seconds": 4 }],
+      "audience_reaction": "386? That's serious.",
+      "avoid": ["explaining the UI", "naming components", "naming architecture"]
+    },
+    {
+      "id": "investigation",
+      "name": "Investigation",
+      "start_seconds": 45,
+      "end_seconds": 90,
+      "duration_seconds": 45,
+      "goal": "Show proof",
+      "screens": ["failure_explorer", "evidence_viewer"],
+      "on_screen": [
+        "Claim: Refund approved using Policy v3",
+        "Reality: Policy v4 active",
+        "Diff: v3 → v4",
+        "policy_v4.md",
+        "Effective Date: November 15",
+        "386 matching failures"
+      ],
+      "narration": [
+        {
+          "at_seconds": 45,
+          "line": "The agent believed it was using Policy Version 3."
+        },
+        {
+          "at_seconds": 53,
+          "line": "Reality had already moved to Policy Version 4."
+        },
+        {
+          "at_seconds": 61,
+          "line": "ProofLoop doesn't trust the AI. It verifies the claim against real artifacts."
+        },
+        {
+          "at_seconds": 74,
+          "line": "policy_v4.md. Effective November 15."
+        },
+        {
+          "at_seconds": 81,
+          "line": "386 matching failures."
+        }
+      ],
+      "pauses": [{ "at_seconds": 70, "seconds": 3 }],
+      "audience_reaction": "I understand exactly why it failed.",
+      "avoid": ["explaining the claim model", "reading raw spans", "opening the repository"]
+    },
+    {
+      "id": "fix",
+      "name": "Fix",
+      "start_seconds": 90,
+      "end_seconds": 120,
+      "duration_seconds": 30,
+      "goal": "Show action",
+      "screens": ["fix_panel"],
+      "on_screen": [
+        "Root Cause: refund-service still references policy_v3.md",
+        "Recommended Fix: update the policy loader",
+        "Suggested File: services/policy_loader.py",
+        "Copy Prompt for Claude Code"
+      ],
+      "narration": [
+        {
+          "at_seconds": 90,
+          "line": "ProofLoop identifies the most likely root cause."
+        },
+        {
+          "at_seconds": 97,
+          "line": "refund-service still references policy_v3.md."
+        },
+        {
+          "at_seconds": 104,
+          "line": "Recommended fix: update the policy loader."
+        },
+        {
+          "at_seconds": 110,
+          "line": "Suggested file: services/policy_loader.py."
+        },
+        {
+          "at_seconds": 114,
+          "line": "Copy the prompt for Claude Code. A remediation plan ready for an AI coding assistant."
+        }
+      ],
+      "pauses": [],
+      "audience_reaction": "Nice. It tells me what to do.",
+      "avoid": ["reading the patch line by line", "showing raw code"]
+    },
+    {
+      "id": "reverification",
+      "name": "Reverification",
+      "start_seconds": 120,
+      "end_seconds": 140,
+      "duration_seconds": 20,
+      "goal": "Show outcome",
+      "screens": ["before_after"],
+      "on_screen": [
+        "386 → 16",
+        "95.8% Improvement",
+        "370 Customer Failures Prevented"
+      ],
+      "narration": [
+        {
+          "at_seconds": 124,
+          "line": "After the fix, ProofLoop re-runs verification and confirms the outcome."
+        },
+        {
+          "at_seconds": 131,
+          "line": "The failure mode dropped from 386 affected customers to 16."
+        }
+      ],
+      "pauses": [
+        { "at_seconds": 120, "seconds": 3 },
+        { "at_seconds": 136, "seconds": 4 }
+      ],
+      "audience_reaction": "Okay. That's impressive.",
+      "avoid": ["talking over the first three seconds", "explaining the arithmetic"]
+    },
+    {
+      "id": "closing",
+      "name": "Closing",
+      "start_seconds": 140,
+      "end_seconds": 150,
+      "duration_seconds": 10,
+      "goal": "Deliver memorable line",
+      "screens": ["before_after"],
+      "on_screen": [
+        "386 → 16",
+        "95.8% Improvement",
+        "370 Customer Failures Prevented"
+      ],
+      "narration": [
+        {
+          "at_seconds": 140,
+          "line": "AI systems don't fail when they crash."
+        },
+        {
+          "at_seconds": 144,
+          "line": "They fail when they confidently tell you something happened that never did."
+        },
+        {
+          "at_seconds": 147,
+          "line": "ProofLoop catches AI failures before your customers do."
+        }
+      ],
+      "pauses": [],
+      "audience_reaction": "I can repeat what ProofLoop does.",
+      "avoid": [
+        "switching screens",
+        "opening code",
+        "showing architecture",
+        "additional explanation"
+      ]
+    }
+  ],
+  "screen_order": [
+    {
+      "step": 1,
+      "screen": "customer_complaint",
+      "kind": "prop",
+      "route": null,
+      "purpose": "Create pain with the customer email"
+    },
+    {
+      "step": 2,
+      "screen": "dashboard",
+      "kind": "product_screen",
+      "route": "/",
+      "purpose": "Surface Policy Drift, 386 affected customers, Critical"
+    },
+    {
+      "step": 3,
+      "screen": "failure_explorer",
+      "kind": "product_screen",
+      "route": "/failures/[cluster_id]",
+      "purpose": "Show the claim under investigation"
+    },
+    {
+      "step": 4,
+      "screen": "evidence_viewer",
+      "kind": "product_screen",
+      "route": "/evidence/[cluster_id]",
+      "purpose": "Prove v3 was used while v4 was active"
+    },
+    {
+      "step": 5,
+      "screen": "fix_panel",
+      "kind": "product_screen",
+      "route": "/fixes/[cluster_id]",
+      "purpose": "Show root cause, fix, suggested file and copyable prompt"
+    },
+    {
+      "step": 6,
+      "screen": "before_after",
+      "kind": "product_screen",
+      "route": "/before-after/[cluster_id]",
+      "purpose": "Land 386 → 16, 95.8% and the closing line"
+    }
+  ],
+  "never_show": [
+    "API docs",
+    "FastAPI",
+    "database",
+    "folder structure",
+    "JSON payloads",
+    "GitHub repository",
+    "architecture diagrams",
+    "logs",
+    "trace trees",
+    "raw connectors"
+  ],
+  "demo_kpi": {
+    "question": "Can a judge explain ProofLoop in one sentence?",
+    "desired_answer": "It finds AI mistakes before customers do, shows why they happened, and proves the fix worked."
+  },
+  "exit_criteria": [
+    "Demo is exactly 150 seconds",
+    "One story (Policy Drift)",
+    "One hero failure (386 customers)",
+    "One root cause",
+    "One fix",
+    "One improvement metric (95.8%)",
+    "One memorable closing line",
+    "No architecture shown",
+    "No technical implementation shown",
+    "Product value understood in under 30 seconds",
+    "Judges can repeat the value proposition afterward"
+  ]
+}

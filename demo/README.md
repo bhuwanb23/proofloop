@@ -25,6 +25,24 @@ The locked top-level story is in `baseline/demo_universe.json` and
 **Act 4** — Fix: resolve the active policy version dynamically.  
 **Act 5** — Reverification: 386 → 16, 95.8% improvement.
 
+## Stage 7.2 demo script
+
+`script/demo_script.json` is the canonical 150-second performance script. It
+locks the six acts, the screen order, the frozen numbers and the closing line.
+
+| Window | Act | Goal |
+|---|---|---|
+| 0–20s | Hook | Create pain |
+| 20–45s | Problem Discovery | Show the hidden failure |
+| 45–90s | Investigation | Show proof |
+| 90–120s | Fix | Show action |
+| 120–140s | Reverification | Show outcome |
+| 140–150s | Closing | Deliver the memorable line |
+
+Never exceed 180 seconds. One story only: Policy Drift, 386 customers, one root
+cause, one fix, 95.8% improvement. The readable script is
+[`docs/product/DEMO_SCRIPT_SPEC.md`](../docs/product/DEMO_SCRIPT_SPEC.md).
+
 ## Scenarios
 
 | Scenario | Trace | Failure | Expected |

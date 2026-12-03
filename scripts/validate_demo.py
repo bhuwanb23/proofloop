@@ -50,6 +50,30 @@ STAGE_7_1_FILES = {
 }
 
 
+STAGE_7_2 = {
+    "total_seconds": 150,
+    "hard_limit_seconds": 180,
+    "featured_scenario": "scenario_b_policy_drift",
+    "closing_line": "ProofLoop catches AI failures before your customers do.",
+    "locked_metrics": {
+        "success_rate_percent": 97,
+        "affected_customers": 386,
+        "after_failures": 16,
+        "improvement_percent": 95.8,
+        "customer_failures_prevented": 370,
+    },
+}
+
+STAGE_7_2_SCREEN_ORDER = [
+    "customer_complaint",
+    "dashboard",
+    "failure_explorer",
+    "evidence_viewer",
+    "fix_panel",
+    "before_after",
+]
+
+
 def load_json(path: Path) -> dict:
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
@@ -94,6 +118,69 @@ def validate_stage_7_1() -> list[str]:
             errors.append(f"{scenario}: after failures must be lower than before")
 
     return errors
+
+
+def validate_stage_7_2() -> tuple[list[str], dict | None]:
+    errors: list[str] = []
+    path = DEMO / "script" / "demo_script.json"
+    if not path.exists():
+        return [f"missing {path}"], None
+    try:
+        script = load_json(path)
+    except json.JSONDecodeError as exc:
+        return [f"invalid JSON in {path}: {exc}"], None
+
+    if script.get("version") != "Stage 7.2":
+        errors.append("demo script: wrong version")
+    if script.get("deterministic") is not True:
+        errors.append("demo script: must be deterministic")
+    if script.get("featured_scenario") != STAGE_7_2["featured_scenario"]:
+        errors.append("demo script: must tell exactly one story (Policy Drift)")
+
+    if script.get("total_seconds") != STAGE_7_2["total_seconds"]:
+        errors.append("demo script: total runtime drifted")
+    if script.get("hard_limit_seconds") != STAGE_7_2["hard_limit_seconds"]:
+        errors.append("demo script: hard limit drifted")
+
+    acts = script.get("acts", [])
+    cursor = 0
+    for act in acts:
+        if act.get("start_seconds") != cursor:
+            errors.append(f"demo script: {act.get('id')} is not contiguous")
+        end = act.get("end_seconds", cursor)
+        if end <= cursor:
+            errors.append(f"demo script: {act.get('id')} has no duration")
+        if act.get("duration_seconds") != end - cursor:
+            errors.append(f"demo script: {act.get('id')} duration is wrong")
+        if not act.get("narration"):
+            errors.append(f"demo script: {act.get('id')} has no narration")
+        cursor = end
+
+    if cursor != STAGE_7_2["total_seconds"]:
+        errors.append("demo script: acts do not add up to 150 seconds")
+
+    screen_order = [entry.get("screen") for entry in script.get("screen_order", [])]
+    if screen_order != STAGE_7_2_SCREEN_ORDER:
+        errors.append("demo script: screen order drifted")
+
+    metrics = script.get("locked_metrics", {})
+    for key, value in STAGE_7_2["locked_metrics"].items():
+        if metrics.get(key) != value:
+            errors.append(f"demo script: locked metric {key} drifted")
+
+    closing_line = script.get("closing_line")
+    if closing_line != STAGE_7_2["closing_line"]:
+        errors.append("demo script: closing line drifted")
+    closing = next((act for act in acts if act.get("id") == "closing"), None)
+    if closing is None:
+        errors.append("demo script: missing closing act")
+    elif closing["narration"][-1].get("line") != closing_line:
+        errors.append("demo script: closing act must end on the closing line")
+
+    if len(script.get("exit_criteria", [])) != 11:
+        errors.append("demo script: exit criteria incomplete")
+
+    return errors, script
 
 
 def main() -> int:
@@ -156,6 +243,9 @@ def main() -> int:
 
     errors.extend(validate_stage_7_1())
 
+    script_errors, script = validate_stage_7_2()
+    errors.extend(script_errors)
+
     if errors:
         print("Demo dataset validation failed:")
         for error in errors:
@@ -166,7 +256,8 @@ def main() -> int:
         f"Demo dataset OK: {len(scenarios)} scenarios, "
         f"{claim_failures} claim-level failures, "
         f"{expected.get('expected_failure_modes')} failure modes, "
-        f"{len(STAGE_7_1)} Stage 7.1 scenarios."
+        f"{len(STAGE_7_1)} Stage 7.1 scenarios, "
+        f"{script.get('total_seconds')}-second Stage 7.2 script."
     )
     return 0
 
