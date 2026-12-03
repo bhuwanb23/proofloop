@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scenario_a_refund_missing",
+  "name": "Missing Refund Artifact",
+  "failure_mode": "Missing Refund Artifact",
+  "before_failures": 87,
+  "after_failures": 2,
+  "improvement_percent": 97.7,
+  "expected_failures": [
+    {
+      "claim_type": "refund.execute",
+      "status": "FAILED",
+      "failure_type": "MISSING_ARTIFACT",
+      "reason_code": "MISSING_ARTIFACT",
+      "severity": "Critical",
+      "reason": "No matching financial object found in Stripe."
+    }
+  ]
+}

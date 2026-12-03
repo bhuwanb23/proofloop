@@ -1,0 +1,12 @@
+{
+  "scenario_id": "scenario_b_policy_drift",
+  "trace": "demo/scenario_b_policy_drift/trace.json",
+  "claims": [
+    {
+      "claim_type": "policy.apply",
+      "category": "policy_apply",
+      "entities": { "policy_version": "v3", "window_days": 14 },
+      "min_confidence": 0.9
+    }
+  ]
+}

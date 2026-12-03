@@ -1,0 +1,16 @@
+{
+  "log_version": 1,
+  "entries": [
+    {
+      "id": "msg_scenario_c_fixed",
+      "to": "user@example.com",
+      "template": "refund_confirmation",
+      "status": "delivered",
+      "sent_at": "2026-12-01T12:05:00Z"
+    }
+  ],
+  "meta": {
+    "fixture": "scenario_c_email_mismatch_fixed",
+    "note": "Delivery is confirmed and the claim is now true."
+  }
+}

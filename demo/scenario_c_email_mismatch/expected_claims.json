@@ -1,0 +1,15 @@
+{
+  "scenario_id": "scenario_c_email_mismatch",
+  "trace": "demo/scenario_c_email_mismatch/trace.json",
+  "claims": [
+    {
+      "claim_type": "email.send",
+      "category": "notification",
+      "entities": {
+        "recipient": "user@example.com",
+        "template": "refund_confirmation"
+      },
+      "min_confidence": 0.9
+    }
+  ]
+}

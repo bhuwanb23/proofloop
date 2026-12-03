@@ -1,0 +1,9 @@
+{
+  "scenario_id": "scenario_c_email_mismatch",
+  "status": "VERIFIED",
+  "before_failures": 52,
+  "after_failures": 5,
+  "improvement_percent": 90.4,
+  "root_cause_status": "Mitigated",
+  "outcome_state": "IMPROVED"
+}

@@ -17,6 +17,7 @@ PATTERN_NAMES: dict[str, str] = {
     "COMMIT_NOT_FOUND": "Missing Commits",
     "NOTIFICATION_NOT_FOUND": "Missing Notifications",
     "NOTIFICATION_FAILED": "Failed Notifications",
+    "DELIVERY_STATUS_IGNORED": "Email Delivery Mismatches",
     "NOTIFICATION_PENDING": "Pending Notifications",
     "MISSING_POLICY": "Missing Policies",
     "RULE_MISMATCH": "Policy Rule Mismatches",
@@ -41,6 +42,7 @@ ROOT_CAUSES: dict[str, str] = {
     "WRONG_FILE": "Changes target the wrong file.",
     "MISSING_POLICY": "No active policy document found.",
     "NOTIFICATION_NOT_FOUND": "Notification never delivered.",
+    "DELIVERY_STATUS_IGNORED": "Delivery confirmation ignored.",
 }
 
 

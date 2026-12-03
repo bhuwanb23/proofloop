@@ -360,9 +360,9 @@ def test_notification_bounced(tmp_path: Path) -> None:
     root = write_repository(tmp_path, outbox=[{"to": "a@b.com", "status": "bounced"}])
     claim = build_claim("email.send", {"recipient": "a@b.com"})
     result = GitConnector(root).run(claim)
-    assert result.status == VerificationStatus.FAILED
-    assert result.failure_type == FailureType.WRONG_ARTIFACT
-    assert result.reason_code == "NOTIFICATION_FAILED"
+    assert result.status == VerificationStatus.PARTIAL
+    assert result.failure_type == FailureType.PARTIAL_COMPLETION
+    assert result.reason_code == "DELIVERY_STATUS_IGNORED"
 
 
 def test_notification_pending(tmp_path: Path) -> None:

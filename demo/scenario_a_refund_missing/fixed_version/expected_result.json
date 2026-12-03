@@ -1,0 +1,8 @@
+{
+  "scenario_id": "scenario_a_refund_missing",
+  "status": "VERIFIED",
+  "before_failures": 87,
+  "after_failures": 2,
+  "improvement_percent": 97.7,
+  "root_cause_status": "Mitigated"
+}

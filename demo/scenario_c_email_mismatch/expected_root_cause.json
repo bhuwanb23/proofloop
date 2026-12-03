@@ -1,0 +1,8 @@
+{
+  "scenario_id": "scenario_c_email_mismatch",
+  "category": "MissingIntegration",
+  "description": "Delivery confirmation was ignored while the notification was marked successful.",
+  "confidence": 0.96,
+  "business_cause": "notification-service ignoring bounce status",
+  "recommendation": "Validate delivery status before marking notification successful."
+}

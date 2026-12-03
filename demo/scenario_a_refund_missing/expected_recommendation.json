@@ -1,0 +1,9 @@
+{
+  "scenario_id": "scenario_a_refund_missing",
+  "action": "Move confirmation generation after Stripe success response.",
+  "location": "services/refund_service.py",
+  "why": "The agent generated a confirmation before the refund was persisted.",
+  "expected_result": "No refund confirmation unless a Stripe refund object exists.",
+  "patch": "- send_confirmation()\n- persist_refund()\n+ persist_refund()\n+ if stripe_refund.succeeded:\n+     send_confirmation()",
+  "confidence_band": "High"
+}

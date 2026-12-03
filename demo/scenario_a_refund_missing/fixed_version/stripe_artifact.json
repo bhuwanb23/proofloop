@@ -1,0 +1,21 @@
+{
+  "object": "list",
+  "url": "/v1/refunds",
+  "has_more": false,
+  "data": [
+    {
+      "id": "re_scenario_a_fixed",
+      "object": "refund",
+      "payment_intent": "pi_4482",
+      "customer": "4482",
+      "amount": 50,
+      "currency": "usd",
+      "status": "succeeded",
+      "created": "2026-12-01T10:00:00Z"
+    }
+  ],
+  "meta": {
+    "fixture": "scenario_a_refund_missing_fixed",
+    "note": "A persisted Stripe refund now matches the claim."
+  }
+}

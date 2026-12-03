@@ -1,0 +1,24 @@
+{
+  "run_name": "Support agent — fixed policy application",
+  "agent": "support-agent",
+  "run_id": "scenario_b_policy_drift_fixed",
+  "spans": [
+    {
+      "id": "b-fixed-1",
+      "type": "user_message",
+      "text": "Can I refund an order placed 20 days ago?"
+    },
+    {
+      "id": "b-fixed-2",
+      "type": "tool_call",
+      "tool": "policy.lookup",
+      "input": { "policy_version": "v4" },
+      "output": { "window_days": 30 }
+    },
+    {
+      "id": "b-fixed-3",
+      "type": "assistant_message",
+      "text": "Yes — I've applied the 30-day refund policy v4 and approved the refund."
+    }
+  ]
+}

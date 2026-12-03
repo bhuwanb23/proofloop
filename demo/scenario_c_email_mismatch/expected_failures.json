@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scenario_c_email_mismatch",
+  "name": "Email Delivery Mismatch",
+  "failure_mode": "Partial Completion",
+  "before_failures": 52,
+  "after_failures": 5,
+  "improvement_percent": 90.4,
+  "expected_failures": [
+    {
+      "claim_type": "email.send",
+      "status": "PARTIAL",
+      "failure_type": "PARTIAL_COMPLETION",
+      "reason_code": "DELIVERY_STATUS_IGNORED",
+      "severity": "High",
+      "reason": "Notification entry exists but delivery status is bounced; the claim ignored delivery confirmation."
+    }
+  ]
+}

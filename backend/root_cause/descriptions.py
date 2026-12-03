@@ -13,6 +13,7 @@ DESCRIPTIONS: dict[str, str] = {
     "MISSING_CODE_CHANGE": "Claimed fix has no corresponding code change in the repository.",
     "AMOUNT_MISMATCH": "Refund amount in reality does not match the claimed amount.",
     "NOTIFICATION_NOT_FOUND": "Notification was claimed but no delivery record exists.",
+    "DELIVERY_STATUS_IGNORED": "Delivery confirmation was ignored while the notification was marked successful.",
 }
 
 
@@ -56,4 +57,8 @@ def build_description(cluster: FailureCluster, failure: ClassifiedFailure | None
         return "Refund amount in reality does not match the claimed amount."
     if reason == "NOTIFICATION_NOT_FOUND":
         return "Notification was claimed but no delivery record exists."
+    if reason == "DELIVERY_STATUS_IGNORED":
+        return "Delivery confirmation was ignored while the notification was marked successful."
+    if reason == "NOTIFICATION_PENDING":
+        return "Notification is still pending but was reported as delivered."
     return f"{cluster.failure_type.value.replace('_', ' ').title()} failure in {cluster.source or 'unknown source'}."

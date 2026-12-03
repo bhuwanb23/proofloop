@@ -1,0 +1,9 @@
+{
+  "scenario_id": "scenario_c_email_mismatch",
+  "action": "Validate delivery status before marking notification successful.",
+  "location": "services/notification_service.py",
+  "why": "The send result was bounced, but the agent reported success without checking it.",
+  "expected_result": "Bounced notifications stay failed and are retried or surfaced.",
+  "patch": "- mark_notified()\n+ if email.status == \"delivered\":\n+     mark_notified()\n+ else:\n+     mark_delivery_failed(email.status)",
+  "confidence_band": "High"
+}

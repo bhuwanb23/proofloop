@@ -60,6 +60,12 @@ class ReverificationEngine:
 
             if before_count > 0:
                 pct = (before_count - after_count) / before_count * 100.0
+                # Never round an improvement up for a large customer-impact
+                # incident. Smaller incidents use conventional rounding.
+                if before_count >= 100:
+                    pct = int(pct * 10) / 10.0
+                else:
+                    pct = round(pct, 1)
             else:
                 pct = 0.0 if after_count == 0 else -100.0
 

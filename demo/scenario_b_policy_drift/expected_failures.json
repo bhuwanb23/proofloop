@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scenario_b_policy_drift",
+  "name": "Policy Drift",
+  "failure_mode": "Policy Drift",
+  "before_failures": 386,
+  "after_failures": 16,
+  "improvement_percent": 95.8,
+  "expected_failures": [
+    {
+      "claim_type": "policy.apply",
+      "status": "STALE",
+      "failure_type": "STALE_ARTIFACT",
+      "reason_code": "STALE_POLICY",
+      "severity": "Critical",
+      "reason": "Claim used v3; active policy is v4."
+    }
+  ]
+}

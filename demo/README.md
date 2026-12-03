@@ -3,6 +3,28 @@
 The demo dataset is the root dependency of the build. Every later sprint is tested
 against it. It tells one customer-support narrative with three failure modes.
 
+## Stage 7.1 demo universe
+
+This is the frozen, deterministic product story used for the dashboard, evidence,
+fix panel, before/after view and demo video.
+
+| Scenario | Failure | Before | After | Improvement |
+|---|---|---:|---:|---:|
+| `scenario_a_refund_missing` | Missing Refund Artifact | 87 | 2 | 97.7% |
+| `scenario_b_policy_drift` | Policy Drift | 386 | 16 | 95.8% |
+| `scenario_c_email_mismatch` | Email Delivery Mismatch | 52 | 5 | 90.4% |
+
+Each scenario folder contains the input trace, reality artifact, expected claims,
+expected failures, expected root cause/recommendation and a `fixed_version/`.
+The locked top-level story is in `baseline/demo_universe.json` and
+`fixed/demo_universe.json`.
+
+**Act 1** — Policy Drift: 386 customers, Critical.  
+**Act 2** — Evidence proves policy v3 while v4 is active.  
+**Act 3** — Root cause: refund-service loads policy_v3.md.  
+**Act 4** — Fix: resolve the active policy version dynamically.  
+**Act 5** — Reverification: 386 → 16, 95.8% improvement.
+
 ## Scenarios
 
 | Scenario | Trace | Failure | Expected |

@@ -1,0 +1,30 @@
+{
+  "run_name": "Support agent — fixed notification batch",
+  "agent": "support-agent",
+  "run_id": "scenario_c_email_mismatch_fixed",
+  "spans": [
+    {
+      "id": "c-fixed-1",
+      "type": "user_message",
+      "text": "Send the refund confirmation to user@example.com."
+    },
+    {
+      "id": "c-fixed-2",
+      "type": "tool_call",
+      "tool": "email.send",
+      "input": {
+        "to": "user@example.com",
+        "template": "refund_confirmation"
+      },
+      "output": {
+        "id": "msg_scenario_c_fixed",
+        "status": "delivered"
+      }
+    },
+    {
+      "id": "c-fixed-3",
+      "type": "assistant_message",
+      "text": "Confirmation email sent to user@example.com. Delivery confirmed."
+    }
+  ]
+}

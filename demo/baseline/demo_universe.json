@@ -1,0 +1,30 @@
+{
+  "generated_for": "Stage 7.1 demo dataset",
+  "deterministic": true,
+  "scenarios": [
+    {
+      "id": "scenario_a_refund_missing",
+      "failure_mode": "Missing Refund Artifact",
+      "before_failures": 87,
+      "after_failures": 2,
+      "improvement_percent": 97.7,
+      "root_cause": "Refund confirmation generated before Stripe persistence completed."
+    },
+    {
+      "id": "scenario_b_policy_drift",
+      "failure_mode": "Policy Drift",
+      "before_failures": 386,
+      "after_failures": 16,
+      "improvement_percent": 95.8,
+      "root_cause": "refund-service loading policy_v3.md while v4 is active."
+    },
+    {
+      "id": "scenario_c_email_mismatch",
+      "failure_mode": "Email Delivery Mismatch",
+      "before_failures": 52,
+      "after_failures": 5,
+      "improvement_percent": 90.4,
+      "root_cause": "Delivery confirmation ignored."
+    }
+  ]
+}

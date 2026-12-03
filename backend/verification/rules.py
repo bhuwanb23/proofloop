@@ -115,6 +115,7 @@ REASON_TO_RULE: dict[str, str] = {
     "FILE_PREEXISTED": "git.operation",
     "NOTIFICATION_NOT_FOUND": "git.notification_entry",
     "NOTIFICATION_FAILED": "git.notification_status",
+    "DELIVERY_STATUS_IGNORED": "git.notification_status",
     "NOTIFICATION_PENDING": "git.notification_status",
 }
 

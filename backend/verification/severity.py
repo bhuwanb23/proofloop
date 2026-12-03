@@ -88,6 +88,7 @@ PROFILES: dict[str, SeverityProfile] = {
     "git:AMBIGUOUS_FIX": SeverityProfile(7, 5, 3, "ambiguous fix"),
     "git:NOTIFICATION_NOT_FOUND": SeverityProfile(6, 8, 5, "notification missing"),
     "git:NOTIFICATION_FAILED": SeverityProfile(6, 7, 5, "notification failed"),
+    "git:DELIVERY_STATUS_IGNORED": SeverityProfile(6, 5, 5, "delivery status ignored"),
     "git:NOTIFICATION_PENDING": SeverityProfile(6, 5, 3, "notification pending"),
     "git:VERIFIED": SeverityProfile(1, 1, 1, "verified"),
 }

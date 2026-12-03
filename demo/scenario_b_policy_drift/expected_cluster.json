@@ -1,0 +1,14 @@
+{
+  "scenario_id": "scenario_b_policy_drift",
+  "name": "Policy Drift",
+  "failure_type": "STALE_ARTIFACT",
+  "reason_code": "STALE_POLICY",
+  "affected_customers": 386,
+  "before_failures": 386,
+  "after_failures": 16,
+  "improvement_percent": 95.8,
+  "severity_before": "Critical",
+  "severity_after": "Medium",
+  "outcome_state": "IMPROVED",
+  "customer_failures_prevented": 370
+}

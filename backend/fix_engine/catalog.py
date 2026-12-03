@@ -86,6 +86,25 @@ TEMPLATES: dict[str, dict] = {
         ],
         "risk": ("High", "Broad", "1 hour"),
     },
+    "DELIVERY_STATUS_IGNORED": {
+        "title": "Validate delivery status before marking notification successful",
+        "location": "services/notification_service.py",
+        "patch": '- mark_notified()\n+ if email.status == \"delivered\":\n+     mark_notified()\n+ else:\n+     mark_delivery_failed(email.status)',
+        "verification": [
+            "Re-run verification and confirm the notification is only marked sent after delivery.",
+            "Ensure bounced notifications remain failed.",
+            "Validate delivery status is checked before closing the case.",
+        ],
+        "alternatives": [
+            ("Retry bounced notification delivery", "services/notification_service.py", 0.73),
+        ],
+        "goal": "Only mark notifications successful after confirmed delivery.",
+        "locations": [
+            ("services/notification_service.py", 0.96, "Owns delivery status and success marking."),
+            ("integrations/email_client.py", 0.74, "Returns the delivery/bounce status."),
+        ],
+        "risk": ("Low", "Limited", "10 minutes"),
+    },
     "NOTIFICATION_NOT_FOUND": {
         "title": "Restore notification delivery pipeline",
         "location": "services/notification_service.py",

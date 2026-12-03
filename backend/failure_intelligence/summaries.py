@@ -134,11 +134,16 @@ def build_summary(result: VerificationResult) -> str:
             return "No change was recorded for the claimed file."
         if reason_code == "METADATA_MISMATCH":
             return "Claimed commit does not contain the change."
-        if reason_code in {"NOTIFICATION_NOT_FOUND", "NOTIFICATION_FAILED", "NOTIFICATION_PENDING"}:
+        if reason_code in {
+            "NOTIFICATION_NOT_FOUND",
+            "NOTIFICATION_FAILED",
+            "DELIVERY_STATUS_IGNORED",
+            "NOTIFICATION_PENDING",
+        }:
             if reason_code == "NOTIFICATION_NOT_FOUND":
                 return "No matching notification entry exists in the committed sent log."
-            if reason_code == "NOTIFICATION_FAILED":
-                return "Notification entry found but delivery failed."
+            if reason_code in {"NOTIFICATION_FAILED", "DELIVERY_STATUS_IGNORED"}:
+                return "Notification entry found but delivery failed; the claim ignored delivery confirmation."
             return "Notification is pending, not delivered."
 
     # Fallback to the connector's reason.

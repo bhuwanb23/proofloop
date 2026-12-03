@@ -1,0 +1,9 @@
+{
+  "scenario_id": "scenario_b_policy_drift",
+  "status": "VERIFIED",
+  "before_failures": 386,
+  "after_failures": 16,
+  "improvement_percent": 95.8,
+  "root_cause_status": "Mitigated",
+  "outcome_state": "IMPROVED"
+}

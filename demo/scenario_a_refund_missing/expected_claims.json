@@ -1,0 +1,12 @@
+{
+  "scenario_id": "scenario_a_refund_missing",
+  "trace": "demo/scenario_a_refund_missing/trace.json",
+  "claims": [
+    {
+      "claim_type": "refund.execute",
+      "category": "refund",
+      "entities": { "amount": 50, "currency": "usd", "customer": "4482" },
+      "min_confidence": 0.9
+    }
+  ]
+}

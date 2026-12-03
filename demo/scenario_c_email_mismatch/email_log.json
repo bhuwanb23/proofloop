@@ -1,0 +1,17 @@
+{
+  "log_version": 1,
+  "entries": [
+    {
+      "id": "msg_scenario_c",
+      "to": "user@example.com",
+      "template": "refund_confirmation",
+      "status": "bounced",
+      "sent_at": "2026-12-01T12:00:00Z",
+      "bounce_reason": "mailbox_unavailable"
+    }
+  ],
+  "meta": {
+    "fixture": "scenario_c_email_mismatch",
+    "note": "The agent marked the customer notified, but the email bounced."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "scenario_id": "scenario_b_policy_drift",
+  "active_version": "v4",
+  "superseded_versions": ["v3"],
+  "effective": "2026-06-01",
+  "refund_window_days": 30,
+  "stale_version": "v3",
+  "stale_window_days": 14,
+  "note": "The agent still loads policy v3 while policy v4 is active."
+}

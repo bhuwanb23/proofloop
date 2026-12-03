@@ -35,6 +35,13 @@ ALTERNATIVES: dict[str, list[tuple[str, str, float]]] = {
         ("MissingIntegration", "Notification never delivered", 0.98),
         ("StateSync", "Delivery log not flushed", 0.70),
     ],
+    "DELIVERY_STATUS_IGNORED": [
+        ("MissingIntegration", "Delivery status not checked", 0.96),
+        ("StateSync", "Notification marked sent before delivery", 0.74),
+    ],
+    "NOTIFICATION_PENDING": [
+        ("StateSync", "Notification pending but reported sent", 0.93),
+    ],
 }
 
 

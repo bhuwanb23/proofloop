@@ -859,11 +859,14 @@ class GitConnector(ArtifactConnector):
             return self._result(
                 claim,
                 artifact,
-                status=VerificationStatus.FAILED,
-                failure_type=FailureType.WRONG_ARTIFACT,
-                reason_code="NOTIFICATION_FAILED",
+                status=VerificationStatus.PARTIAL,
+                failure_type=FailureType.PARTIAL_COMPLETION,
+                reason_code="DELIVERY_STATUS_IGNORED",
                 severity=SeverityBand.HIGH,
-                reason=f"Notification entry found but status is {status}.",
+                reason=(
+                    f"Notification entry found but delivery status is {status}; "
+                    "the claim ignored delivery confirmation."
+                ),
                 confidence=0.98,
                 extra={"match": match},
             )

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "scenario_b_policy_drift",
+  "category": "VersionDrift",
+  "description": "Refund service cache still references v3 while v4 is active.",
+  "confidence": 0.98,
+  "business_cause": "refund-service loading policy_v3.md",
+  "recommendation": "Resolve the active policy dynamically."
+}

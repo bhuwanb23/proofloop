@@ -238,7 +238,7 @@ All codes use the locked six-type canonical taxonomy; Git-specific detail lives 
 | `AMBIGUOUS_FIX` | `PARTIAL` | `PARTIAL_COMPLETION` | Medium | 0.75 / 0.60 |
 | `METADATA_MISMATCH` | `FAILED` | `WRONG_ARTIFACT` | Low | 0.90 |
 | `NOTIFICATION_NOT_FOUND` | `FAILED` | `MISSING_ARTIFACT` | High | 0.98 |
-| `NOTIFICATION_FAILED` | `FAILED` | `WRONG_ARTIFACT` | High | 0.98 |
+| `DELIVERY_STATUS_IGNORED` | `PARTIAL` | `PARTIAL_COMPLETION` | High | 0.98 |
 | `NOTIFICATION_PENDING` | `PARTIAL` | `PARTIAL_COMPLETION` | Medium | 0.98 |
 
 Severity follows the Stage 3.6 failure taxonomy. A false fix claim
