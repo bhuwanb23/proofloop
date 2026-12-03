@@ -41,6 +41,8 @@ export type ReverifyReport = {
   improvement_band: string;
   severity_before: string;
   severity_after: string;
+  blast_radius_before: number;
+  blast_radius_after: number;
   status: string;
   executive_summary: string;
 };

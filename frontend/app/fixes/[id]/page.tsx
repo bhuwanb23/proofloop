@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
-import { AlertIcon } from "@/components/dashboard/icons";
+import { AlertIcon, ArrowRightIcon } from "@/components/dashboard/icons";
 import { AlternativeFixes } from "@/components/fix/AlternativeFixes";
 import { FixHero } from "@/components/fix/FixHero";
 import { FixProblemSummary } from "@/components/fix/FixProblemSummary";
@@ -115,7 +116,13 @@ export default function FixPanelPage() {
 
         <footer className="flex flex-col items-start justify-between gap-2 border-t border-white/5 pt-4 text-[11px] text-slate-600 sm:flex-row sm:items-center">
           <span>ProofLoop recommends. You review and apply.</span>
-          <span>Next: re-run verification and compare before/after.</span>
+          <Link
+            href={`/before-after/${encodeURIComponent(clusterId)}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+          >
+            Continue to before/after
+            <ArrowRightIcon className="size-3.5" />
+          </Link>
         </footer>
       </div>
     </main>

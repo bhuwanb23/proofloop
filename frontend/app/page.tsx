@@ -225,7 +225,7 @@ export default function DashboardPage() {
               connectors={connectors}
             />
             <ClusterList clusters={visibleClusters} />
-            <ImprovementCard report={report} />
+            <ImprovementCard report={report} href={`/before-after/${encodeURIComponent(top?.cluster_id ?? "")}`} />
           </div>
 
           <div className="space-y-5 lg:col-span-2">

@@ -1,7 +1,13 @@
 import type { ReverifyReport } from "@/components/dashboard/types";
 import { ArrowRightIcon, CurveIcon } from "@/components/dashboard/icons";
 
-export function ImprovementCard({ report }: { report?: ReverifyReport }) {
+export function ImprovementCard({
+  report,
+  href,
+}: {
+  report?: ReverifyReport;
+  href?: string;
+}) {
   const before = report?.before_count ?? 386;
   const after = report?.after_count ?? 16;
   const percent = report?.improvement_percent ?? 95.8;
@@ -48,6 +54,16 @@ export function ImprovementCard({ report }: { report?: ReverifyReport }) {
             `${before - after} customer-facing failures prevented.`}
         </p>
       </div>
+
+      {href && (
+        <a
+          href={href}
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-3 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+        >
+          View before/after
+          <ArrowRightIcon className="size-3.5" />
+        </a>
+      )}
     </section>
   );
 }
