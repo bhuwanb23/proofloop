@@ -386,6 +386,30 @@ def validate_stage_9_3() -> list[str]:
     return errors
 
 
+def validate_stage_9_4() -> list[str]:
+    """Validate the Stage 9.4 video production plan."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    for name in ("VIDEO_PRODUCTION_PLAN.md", "DEMO_PRODUCTION_PLAN.md", "PRODUCTION_PLAN.md", "STAGE_9_4_VIDEO.md", "RECORDING_CHECKLIST.md"):
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 9.4 doc {name}")
+    if not (DEMO / "video" / "demo_backup.mp4").is_file():
+        errors.append("missing Stage 9.4 demo video")
+    return errors
+
+
+def validate_stage_9_5() -> list[str]:
+    """Validate the Stage 9.5 final submission package."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    for name in ("FINAL_SUBMISSION.md", "SUBMISSION_PACKAGE.md", "DEVPOST_SUBMISSION.md", "FINAL_SUBMISSION_PACKAGE.md"):
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 9.5 doc {name}")
+    if not (DEMO / "video" / "demo_backup.mp4").is_file():
+        errors.append("missing final submission demo video")
+    return errors
+
+
 def validate_stage_9_1() -> list[str]:
     """Validate the Stage 9.1 hackathon narrative contract."""
     errors: list[str] = []
@@ -551,6 +575,8 @@ def main() -> int:
     errors.extend(validate_stage_9_1())
     errors.extend(validate_stage_9_2())
     errors.extend(validate_stage_9_3())
+    errors.extend(validate_stage_9_4())
+    errors.extend(validate_stage_9_5())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -572,7 +598,9 @@ def main() -> int:
         f"Stage 8.4 scope cleanup, "
         f"Stage 9.1 hackathon narrative, "
         f"Stage 9.2 screenshot pack, "
-        f"Stage 9.3 demo video."
+        f"Stage 9.3 demo video, "
+        f"Stage 9.4 video production, "
+        f"Stage 9.5 final submission."
     )
     return 0
 

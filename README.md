@@ -72,6 +72,12 @@ docker compose up
 | 3.5 — Policy Connector | ✅ Complete |
 | 3.6 — Git Connector | ✅ Complete |
 | 3.7 — Verification Engine | ✅ Complete |
+| 4 — Failure Intelligence | ✅ Complete |
+| 5 — Fix Intelligence | ✅ Complete |
+| 6 — Frontend | ✅ Complete |
+| 7 — Demo System | ✅ Complete |
+| 8 — Validation | ✅ Complete |
+| 9 — Devpost Submission | ✅ Complete |
 
 Planning docs live in [`hackathon/`](./hackathon) and [`hackathon/plans/`](./hackathon/plans).
 
