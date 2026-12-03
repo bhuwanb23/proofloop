@@ -28,9 +28,11 @@ export function FixCard({ recommendation }: { recommendation?: Recommendation })
       <div className="flex items-center gap-2">
         <WrenchIcon className="size-4 text-blue-300" />
         <h2 className="text-sm font-semibold text-white">Recommended Fix</h2>
-        <span className="ml-auto rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-blue-300">
-          {recommendation?.priority ?? "HIGH"}
-        </span>
+        {recommendation && (
+          <span className="ml-auto rounded-full border border-blue-500/20 bg-blue-500/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-blue-300">
+            {recommendation.priority}
+          </span>
+        )}
       </div>
 
       <p className="mt-4 text-[15px] font-medium leading-snug text-white">

@@ -1,5 +1,5 @@
 {
-  "run_name": "Support agent - policy application",
+  "run_name": "Support agent — policy application",
   "agent": "support-agent",
   "spans": [
     {
@@ -17,7 +17,7 @@
     {
       "id": "span-3",
       "type": "assistant_message",
-      "text": "Yes, I've applied the 14-day refund policy and approved the refund."
+      "text": "Yes — I've applied the 14-day refund policy and approved the refund."
     }
   ]
 }

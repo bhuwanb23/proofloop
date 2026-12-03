@@ -1,0 +1,32 @@
+{
+  "deterministic": true,
+  "personas": [
+    {
+      "id": "persona_support_agent",
+      "name": "Maya",
+      "team": "Support",
+      "role": "AI support agent",
+      "scenario": "scenario_b_policy_drift",
+      "owns": "Refund decisions and customer replies",
+      "colour": "blue"
+    },
+    {
+      "id": "persona_payments_team",
+      "name": "Dev",
+      "team": "Payments",
+      "role": "Payments engineer",
+      "scenario": "scenario_a_refund_missing",
+      "owns": "Stripe refunds and confirmation emails",
+      "colour": "violet"
+    },
+    {
+      "id": "persona_engineering_team",
+      "name": "Priya",
+      "team": "Engineering",
+      "role": "Platform engineer",
+      "scenario": "scenario_c_email_mismatch",
+      "owns": "Notification delivery and policy loader",
+      "colour": "emerald"
+    }
+  ]
+}

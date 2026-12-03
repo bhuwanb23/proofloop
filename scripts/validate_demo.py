@@ -183,6 +183,84 @@ def validate_stage_7_2() -> tuple[list[str], dict | None]:
     return errors, script
 
 
+def validate_stage_7_3() -> list[str]:
+    """Validate the Stage 7.3 demo environment contract."""
+    errors: list[str] = []
+
+    for name in (
+        "DEMO_ENVIRONMENT_SPEC.md",
+        "DOCKER_SETUP.md",
+        "DEMO_MODES.md",
+        "OFFLINE_MODE.md",
+        "RECOVERY_PLAN.md",
+        "DEMO_CHECKLIST.md",
+    ):
+        if not (ROOT / "docs" / "product" / name).exists():
+            errors.append(f"missing Stage 7.3 doc {name}")
+
+    screenshots = (
+        "01-customer-complaint.png",
+        "02-dashboard.png",
+        "03-failure-explorer.png",
+        "04-evidence-viewer.png",
+        "05-fix-panel.png",
+        "06-before-after.png",
+    )
+    for name in screenshots:
+        if not (DEMO / "screenshots" / name).exists():
+            errors.append(f"missing Stage 7.3 screenshot {name}")
+
+    manifest_path = DEMO / "video" / "manifest.json"
+    if not manifest_path.exists():
+        errors.append(f"missing {manifest_path}")
+    else:
+        try:
+            manifest = load_json(manifest_path)
+        except json.JSONDecodeError as exc:
+            errors.append(f"invalid JSON in {manifest_path}: {exc}")
+            manifest = None
+        if manifest is not None:
+            if manifest.get("duration_seconds") != 150:
+                errors.append("Stage 7.3 backup video is not 150 seconds")
+            if not (DEMO / "video" / manifest.get("file", "")).exists():
+                errors.append("missing Stage 7.3 backup video")
+            if not (DEMO / "video" / manifest.get("pdf", "")).exists():
+                errors.append("missing Stage 7.3 walkthrough PDF")
+
+    compose_path = ROOT / "docker-compose.yml"
+    if not compose_path.exists():
+        errors.append(f"missing {compose_path}")
+    else:
+        compose = compose_path.read_text(encoding="utf-8")
+        if "STRIPE_API_KEY" in compose or "OPENAI_API_KEY" in compose or "ANTHROPIC_API_KEY" in compose:
+            errors.append("Stage 7.3 compose still passes external API keys")
+        if compose.count("healthcheck:") != 2:
+            errors.append("Stage 7.3 compose is missing a healthcheck")
+        if "condition: service_healthy" not in compose:
+            errors.append("Stage 7.3 compose lacks startup ordering")
+
+    shortcut_route = ROOT / "frontend" / "app" / "open" / "[mode]" / "route.ts"
+    if not shortcut_route.exists():
+        errors.append("missing Stage 7.3 shortcut route")
+    else:
+        route_text = shortcut_route.read_text(encoding="utf-8")
+        for name, mode in (("healthy", "healthy"), ("policy-drift", "drift"), ("fixed", "fixed")):
+            if f'"{name}": "{mode}"' not in route_text and f"{name}: \"{mode}\"" not in route_text:
+                errors.append(f"missing Stage 7.3 shortcut {name}")
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import check_offline
+
+        if check_offline.main() != 0:
+            errors.append("Stage 7.3 offline check failed")
+    except Exception as exc:  # noqa: BLE001 - report rather than crash validation
+        errors.append(f"Stage 7.3 offline check could not run: {exc}")
+
+    return errors
+
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -245,6 +323,7 @@ def main() -> int:
 
     script_errors, script = validate_stage_7_2()
     errors.extend(script_errors)
+    errors.extend(validate_stage_7_3())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -257,7 +336,8 @@ def main() -> int:
         f"{claim_failures} claim-level failures, "
         f"{expected.get('expected_failure_modes')} failure modes, "
         f"{len(STAGE_7_1)} Stage 7.1 scenarios, "
-        f"{script.get('total_seconds')}-second Stage 7.2 script."
+        f"{script.get('total_seconds')}-second Stage 7.2 script, "
+        f"Stage 7.3 demo environment."
     )
     return 0
 

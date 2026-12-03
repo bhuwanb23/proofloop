@@ -60,7 +60,7 @@ export function HeroCard({
   affected: number;
 }) {
   const tone = severityTone(cluster?.severity);
-  const confidence = rootCause?.confidence ?? 0.98;
+  const confidence = rootCause?.confidence ?? (cluster ? 0.98 : 1);
 
   return (
     <section
@@ -71,9 +71,13 @@ export function HeroCard({
 
       <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-300">
+          <div
+            className={`flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] ${
+              cluster ? "text-red-300" : "text-emerald-300"
+            }`}
+          >
             <AlertIcon className="size-4" />
-            {cluster?.severity ?? "Critical"} failure detected
+            {cluster ? `${cluster.severity} failure detected` : "No failure detected"}
           </div>
 
           <div>
@@ -90,7 +94,7 @@ export function HeroCard({
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-slate-300">
               <span className={`size-1.5 rounded-full ${tone.dot}`} />
-              Risk: {cluster?.severity ?? "Low"}
+              Risk: {cluster?.severity ?? "None"}
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-slate-400">
               <ClockIcon className="size-3.5" />

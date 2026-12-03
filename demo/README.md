@@ -43,6 +43,17 @@ Never exceed 180 seconds. One story only: Policy Drift, 386 customers, one root
 cause, one fix, 95.8% improvement. The readable script is
 [`docs/product/DEMO_SCRIPT_SPEC.md`](../docs/product/DEMO_SCRIPT_SPEC.md).
 
+## Stage 7.3 demo environment
+
+One command starts the whole system: `docker compose up`. Recovery assets live
+under `screenshots/` and `video/`; modes and personas under `datasets/` and
+`personas/`. See
+[`docs/product/DEMO_ENVIRONMENT_SPEC.md`](../docs/product/DEMO_ENVIRONMENT_SPEC.md),
+[`docs/product/DOCKER_SETUP.md`](../docs/product/DOCKER_SETUP.md),
+[`docs/product/OFFLINE_MODE.md`](../docs/product/OFFLINE_MODE.md),
+[`docs/product/RECOVERY_PLAN.md`](../docs/product/RECOVERY_PLAN.md) and
+[`docs/product/DEMO_CHECKLIST.md`](../docs/product/DEMO_CHECKLIST.md).
+
 ## Scenarios
 
 | Scenario | Trace | Failure | Expected |

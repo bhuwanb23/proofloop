@@ -23,6 +23,11 @@ import type {
   ReverifyReport,
   RootCause,
 } from "@/components/dashboard/types";
+import {
+  DEMO_PRESETS,
+  modeFromSearch,
+  type DemoMode,
+} from "@/lib/demo-modes";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
@@ -52,6 +57,10 @@ export default function DashboardPage() {
     severity: "all",
     connector: "all",
   });
+  const [mode] = useState<DemoMode>(() =>
+    typeof window === "undefined" ? "drift" : modeFromSearch(window.location.search),
+  );
+  const preset = DEMO_PRESETS[mode];
 
   useEffect(() => {
     let cancelled = false;
@@ -59,22 +68,38 @@ export default function DashboardPage() {
     async function load() {
       try {
         const [baseline, after] = await Promise.all([
-          fetch("/demo/traces/policy_drift.json").then((r) => r.json()),
-          fetch("/demo/traces/policy_drift_after.json").then((r) => r.json()),
+          fetch(preset.trace).then((r) => r.json()),
+          fetch(preset.afterTrace).then((r) => r.json()),
         ]);
 
+        if (mode === "healthy") {
+          const clusterRes = await post<{ clusters: Cluster[] }>(
+            "/api/v1/failures/cluster",
+            { trace: baseline, affected_count: 0 },
+          );
+          if (cancelled) return;
+          setData({
+            clusters: clusterRes.clusters ?? [],
+            rootCauses: [],
+            recommendations: [],
+            reports: [],
+          });
+          return;
+        }
+
+        const affected = preset.affectedCount;
         const [clusterRes, rootRes, fixRes, revRes] = await Promise.all([
           post<{ clusters: Cluster[] }>("/api/v1/failures/cluster", {
             trace: baseline,
-            affected_count: 386,
+            affected_count: affected,
           }),
           post<{ root_causes: RootCause[] }>("/api/v1/failures/root-cause", {
             trace: baseline,
-            affected_count: 386,
+            affected_count: affected,
           }),
           post<{ recommendations: Recommendation[] }>(
             "/api/v1/failures/fix-recommendation",
-            { trace: baseline, affected_count: 386 },
+            { trace: baseline, affected_count: affected },
           ),
           post<{ reports: ReverifyReport[] }>("/api/v1/reverification/compare", {
             baseline_trace: baseline,
@@ -102,7 +127,7 @@ export default function DashboardPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [mode, preset.affectedCount, preset.afterTrace, preset.trace]);
 
   const metrics = useMemo(() => {
     const clusters = data?.clusters ?? [];
@@ -111,9 +136,10 @@ export default function DashboardPage() {
     const affected = top?.affected_entities
       ? top.affected_entities
       : clusters.reduce((sum, c) => sum + (c.affected_entities ?? 0), 0);
-    const confidence = data?.rootCauses[0]?.confidence ?? 0.98;
+    const confidence =
+      data?.rootCauses[0]?.confidence ?? (mode === "healthy" ? 1 : 0.98);
     return { top, critical, affected, confidence };
-  }, [data]);
+  }, [data, mode]);
 
   if (error) {
     return (
@@ -225,7 +251,12 @@ export default function DashboardPage() {
               connectors={connectors}
             />
             <ClusterList clusters={visibleClusters} />
-            <ImprovementCard report={report} href={`/before-after/${encodeURIComponent(top?.cluster_id ?? "")}`} />
+            {preset.showImprovement && (
+              <ImprovementCard
+                report={report}
+                href={`/before-after/${encodeURIComponent(top?.cluster_id ?? "")}`}
+              />
+            )}
           </div>
 
           <div className="space-y-5 lg:col-span-2">

@@ -1,0 +1,46 @@
+{
+  "version": "Stage 7.1",
+  "deterministic": true,
+  "offline": true,
+  "featured_scenario": "scenario_b_policy_drift",
+  "universe": {
+    "baseline": "demo/baseline/demo_universe.json",
+    "fixed": "demo/fixed/demo_universe.json"
+  },
+  "services": {
+    "backend": "http://localhost:8000",
+    "frontend": "http://localhost:3000"
+  },
+  "traces": {
+    "policy_drift": "demo/traces/policy_drift.json",
+    "policy_drift_after": "demo/traces/policy_drift_after.json",
+    "healthy": "demo/traces/healthy.json"
+  },
+  "script": "demo/script/demo_script.json",
+  "scenarios": [
+    {
+      "id": "scenario_a_refund_missing",
+      "failure_mode": "Missing Refund Artifact",
+      "before_failures": 87,
+      "after_failures": 2,
+      "improvement_percent": 97.7,
+      "root": "demo/scenario_a_refund_missing"
+    },
+    {
+      "id": "scenario_b_policy_drift",
+      "failure_mode": "Policy Drift",
+      "before_failures": 386,
+      "after_failures": 16,
+      "improvement_percent": 95.8,
+      "root": "demo/scenario_b_policy_drift"
+    },
+    {
+      "id": "scenario_c_email_mismatch",
+      "failure_mode": "Email Delivery Mismatch",
+      "before_failures": 52,
+      "after_failures": 5,
+      "improvement_percent": 90.4,
+      "root": "demo/scenario_c_email_mismatch"
+    }
+  ]
+}

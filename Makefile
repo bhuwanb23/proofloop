@@ -39,6 +39,21 @@ format:
 demo:
 	python scripts/validate_demo.py
 
+demo-up:
+	docker compose up --build -d --wait
+
+demo-check:
+	python scripts/demo_check.py
+
+demo-check-live:
+	python scripts/demo_check.py --live
+
+demo-assets:
+	python scripts/capture_demo_assets.py
+
+demo-offline:
+	python scripts/check_offline.py
+
 clean:
 	find . -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
 	rm -rf .pytest_cache .ruff_cache .next frontend/.next frontend/node_modules

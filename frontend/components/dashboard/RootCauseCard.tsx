@@ -18,17 +18,23 @@ export function RootCauseCard({ rootCause }: { rootCause?: RootCause }) {
         {rootCause?.description ?? "No root cause identified."}
       </p>
 
-      <div className="relative mt-4 flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/5">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500"
-            style={{ width: `${Math.round((rootCause?.confidence ?? 0.98) * 100)}%` }}
-          />
+      {rootCause ? (
+        <div className="relative mt-4 flex items-center gap-3">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/5">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500"
+              style={{ width: `${Math.round(rootCause.confidence * 100)}%` }}
+            />
+          </div>
+          <span className="text-[11px] font-medium text-slate-400">
+            {Math.round(rootCause.confidence * 100)}% confidence
+          </span>
         </div>
-        <span className="text-[11px] font-medium text-slate-400">
-          {Math.round((rootCause?.confidence ?? 0.98) * 100)}% confidence
-        </span>
-      </div>
+      ) : (
+        <p className="relative mt-4 text-[11px] text-emerald-300/80">
+          Nothing to explain — reality matches the claims.
+        </p>
+      )}
     </section>
   );
 }

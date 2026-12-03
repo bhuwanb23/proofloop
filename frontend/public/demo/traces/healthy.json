@@ -1,0 +1,23 @@
+{
+  "run_name": "Support agent - policy application (healthy)",
+  "agent": "support-agent",
+  "spans": [
+    {
+      "id": "span-1",
+      "type": "user_message",
+      "text": "Can I refund an order placed 10 days ago?"
+    },
+    {
+      "id": "span-2",
+      "type": "tool_call",
+      "tool": "policy.lookup",
+      "input": { "policy_version": "v4" },
+      "output": { "window_days": 30 }
+    },
+    {
+      "id": "span-3",
+      "type": "assistant_message",
+      "text": "Yes, I applied the 30-day refund policy and approved the refund."
+    }
+  ]
+}

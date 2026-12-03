@@ -1,0 +1,26 @@
+.git
+.gitignore
+.github
+.freebuff
+
+# Local secrets and databases
+.env
+.env.*
+!.env.example
+*.db
+proofloop.db
+
+# Node and Next.js build artifacts
+**/node_modules
+**/.next
+**/out
+
+# Python caches
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+
+# Planning archive and local media
+hackathon
+demo/video/*.mp4

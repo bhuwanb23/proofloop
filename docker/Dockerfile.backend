@@ -1,12 +1,22 @@
 FROM python:3.13-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
 WORKDIR /app
 
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
-COPY . .
+# Only the API and the frozen demo dataset are needed at demo time.
+COPY backend ./backend
+COPY demo ./demo
 
 EXPOSE 8000
 
+HEALTHCHECK --interval=3s --timeout=3s --retries=20 --start-period=5s \
+  CMD ["python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status == 200 else 1)"]
+
+# No reload, no network calls, no external API keys.
 CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
