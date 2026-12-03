@@ -351,6 +351,22 @@ def validate_stage_8_2() -> list[str]:
 
 
 
+def validate_stage_9_1() -> list[str]:
+    """Validate the Stage 9.1 hackathon narrative contract."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    for name in ("NARRATIVE_LOCK.md", "HACKATHON_NARRATIVE.md"):
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 9.1 doc {name}")
+    primary = docs_dir / "NARRATIVE_LOCK.md"
+    if primary.is_file():
+        text = primary.read_text(encoding="utf-8")
+        for fragment in ("Problem", "Failure", "ProofLoop", "Result", "386", "95.8%", "confidently wrong", "reality gets the final vote"):
+            if fragment not in text:
+                errors.append(f"NARRATIVE_LOCK.md missing: {fragment}")
+    return errors
+
+
 def validate_stage_8_4() -> list[str]:
     """Validate the Stage 8.4 scope cleanup contract."""
     errors: list[str] = []
@@ -497,6 +513,7 @@ def main() -> int:
     errors.extend(validate_stage_8_2())
     errors.extend(validate_stage_8_3())
     errors.extend(validate_stage_8_4())
+    errors.extend(validate_stage_9_1())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -515,7 +532,8 @@ def main() -> int:
         f"Stage 8.1 internal testing, "
         f"Stage 8.2 E2E testing, "
         f"Stage 8.3 judge testing, "
-        f"Stage 8.4 scope cleanup."
+        f"Stage 8.4 scope cleanup, "
+        f"Stage 9.1 hackathon narrative."
     )
     return 0
 
