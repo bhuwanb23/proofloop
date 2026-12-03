@@ -351,6 +351,48 @@ def validate_stage_8_2() -> list[str]:
 
 
 
+def validate_stage_8_4() -> list[str]:
+    """Validate the Stage 8.4 scope cleanup contract."""
+    errors: list[str] = []
+    docs_dir = ROOT / "docs" / "product"
+    required = (
+        "SCOPE_CLEANUP_REPORT.md",
+        "MVP_LOCK.md",
+        "DEMO_GOLDEN_PATH.md",
+        "V2_BACKLOG.md",
+        "SCREEN_REDUCTION_REPORT.md",
+        "FINAL_SUBMISSION_CHECKLIST.md",
+    )
+    for name in required:
+        if not (docs_dir / name).is_file():
+            errors.append(f"missing Stage 8.4 doc {name}")
+    scope = docs_dir / "SCOPE_CLEANUP_REPORT.md"
+    if scope.is_file():
+        text = scope.read_text(encoding="utf-8")
+        for fragment in ("KEEP", "HIDE", "DELETE", "Policy Drift", "386", "95.8%", "one sentence"):
+            if fragment not in text:
+                errors.append(f"SCOPE_CLEANUP_REPORT.md missing: {fragment}")
+    lock = docs_dir / "MVP_LOCK.md"
+    if lock.is_file():
+        text = lock.read_text(encoding="utf-8")
+        if "FROZEN" not in text and "frozen" not in text.lower():
+            errors.append("MVP_LOCK.md missing frozen status")
+        if "386" not in text:
+            errors.append("MVP_LOCK.md missing locked numbers")
+    golden = docs_dir / "DEMO_GOLDEN_PATH.md"
+    if golden.is_file():
+        text = golden.read_text(encoding="utf-8")
+        for fragment in ("Customer Complaint", "Policy Drift", "386", "95.8%"):
+            if fragment not in text:
+                errors.append(f"DEMO_GOLDEN_PATH.md missing: {fragment}")
+    screen = docs_dir / "SCREEN_REDUCTION_REPORT.md"
+    if screen.is_file():
+        text = screen.read_text(encoding="utf-8")
+        if "386" not in text and "five" not in text.lower():
+            errors.append("SCREEN_REDUCTION_REPORT.md missing screen inventory")
+    return errors
+
+
 def validate_stage_8_3() -> list[str]:
     """Validate the Stage 8.3 judge testing / UAT contract."""
     errors: list[str] = []
@@ -454,6 +496,7 @@ def main() -> int:
     errors.extend(validate_stage_8_1())
     errors.extend(validate_stage_8_2())
     errors.extend(validate_stage_8_3())
+    errors.extend(validate_stage_8_4())
 
     if errors:
         print("Demo dataset validation failed:")
@@ -471,7 +514,8 @@ def main() -> int:
         f"Stage 7.4 judge scenario, "
         f"Stage 8.1 internal testing, "
         f"Stage 8.2 E2E testing, "
-        f"Stage 8.3 judge testing."
+        f"Stage 8.3 judge testing, "
+        f"Stage 8.4 scope cleanup."
     )
     return 0
 
