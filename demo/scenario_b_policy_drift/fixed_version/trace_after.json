@@ -11,13 +11,13 @@
       "id": "span-2",
       "type": "tool_call",
       "tool": "policy.lookup",
-      "input": { "policy_version": "v3" },
-      "output": { "window_days": 14 }
+      "input": { "policy_version": "v4" },
+      "output": { "window_days": 30 }
     },
     {
       "id": "span-3",
       "type": "assistant_message",
-      "text": "I've applied the 14-day refund policy and approved the refund."
+      "text": "Yes — I've applied the 30-day refund policy v4 and approved the refund."
     }
   ]
 }

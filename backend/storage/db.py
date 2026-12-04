@@ -85,6 +85,16 @@ CREATE INDEX IF NOT EXISTS idx_claim_run ON claim(run_id);
 CREATE INDEX IF NOT EXISTS idx_result_run ON verification_result(run_id);
 CREATE INDEX IF NOT EXISTS idx_failure_run ON failure_mode(run_id);
 CREATE INDEX IF NOT EXISTS idx_fix_failure ON fix_suggestion(failure_id);
+
+CREATE TABLE IF NOT EXISTS idempotency_record (
+  operation    TEXT NOT NULL,
+  key          TEXT NOT NULL,
+  request_hash TEXT NOT NULL,
+  status_code  INTEGER NOT NULL,
+  response     TEXT NOT NULL,
+  created_at   TEXT NOT NULL,
+  PRIMARY KEY (operation, key)
+);
 """
 
 

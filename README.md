@@ -116,3 +116,13 @@ Copy `.env.example` to `.env` and fill in:
 ## License
 
 MIT — see [`LICENSE`](./LICENSE).
+
+## Current API limitations
+
+Persisted runs, run-based claim extraction, verification, and demo reverification
+are implemented. The dashboard uses the live analysis endpoints directly.
+`GET /api/v1/failures`, `GET /api/v1/failures/{failure_id}`, and
+`GET /api/v1/suggestions/{failure_id}` remain planned and intentionally return
+the canonical `501 NOT_IMPLEMENTED` response; use the POST failure-intelligence
+endpoints listed in [`docs/api/README.md`](./docs/api/README.md) for the current
+workflow.

@@ -6,6 +6,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from backend.api.responses import error_response, not_implemented
+from backend.api.trace_validation import validate_trace
 from backend.clustering import FailureClusterer
 from backend.connectors.registry import default_registry
 from backend.evidence_builder import EvidenceBuilder
@@ -14,9 +15,36 @@ from backend.fix_engine import FixRecommendationEngine
 from backend.root_cause import RootCauseGenerator
 from backend.schemas.contracts import VerifyRequest
 from backend.severity_engine import SeverityEngine
+from backend.storage.repositories import RunRepository
 from backend.verification.engine import VerificationEngine
 
 router = APIRouter(tags=["failures"])
+_runs = RunRepository()
+
+
+def _resolve_trace(payload: VerifyRequest) -> tuple[dict | None, JSONResponse | None]:
+    """Resolve an inline trace or a trace stored under ``run_id``."""
+    if payload.trace is not None and payload.run_id is not None:
+        return None, error_response(
+            400,
+            "AMBIGUOUS_INPUT",
+            "Provide either run_id or trace, not both.",
+        )
+    trace = payload.trace
+    if trace is None and payload.run_id:
+        trace = _runs.get_trace(payload.run_id)
+        if trace is None:
+            return None, error_response(
+                404,
+                "RUN_NOT_FOUND",
+                f"Run {payload.run_id} does not exist.",
+            )
+    if trace is None:
+        return None, error_response(404, "RUN_NOT_FOUND", "Provide a trace or an existing run_id.")
+    invalid = validate_trace(trace)
+    if invalid:
+        return None, invalid
+    return trace, None
 
 
 def _scale_clusters(clusters: list, total: int | None) -> list:
@@ -51,14 +79,9 @@ def get_failure(failure_id: str) -> JSONResponse:
 @router.post("/failures/classify")
 def classify_failures(payload: VerifyRequest) -> dict:
     """Classify verification results for an inline trace."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to classify.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -67,11 +90,11 @@ def classify_failures(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
 
     return {
-        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "run_id": payload.run_id or trace.get("run_id"),
         "count": len(classified),
         "failures": [item.model_dump() for item in classified],
     }
@@ -80,14 +103,9 @@ def classify_failures(payload: VerifyRequest) -> dict:
 @router.post("/failures/prioritize")
 def prioritize_failures(payload: VerifyRequest) -> dict:
     """Classify and prioritize failures for an inline trace."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to prioritize.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -96,7 +114,7 @@ def prioritize_failures(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
     affected = payload.affected_count if hasattr(payload, "affected_count") and payload.affected_count else 1
     occurrence = payload.occurrence_count if hasattr(payload, "occurrence_count") and payload.occurrence_count else 1
@@ -104,7 +122,7 @@ def prioritize_failures(payload: VerifyRequest) -> dict:
         classified, affected_count=affected, occurrence_count=occurrence
     )
     return {
-        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "run_id": payload.run_id or trace.get("run_id"),
         "count": len(prioritized),
         "failures": [
             {
@@ -119,14 +137,9 @@ def prioritize_failures(payload: VerifyRequest) -> dict:
 @router.post("/failures/cluster")
 def cluster_failures(payload: VerifyRequest) -> dict:
     """Classify, prioritize and cluster failures for an inline trace."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to cluster.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -135,13 +148,13 @@ def cluster_failures(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
     clusters = _scale_clusters(
         FailureClusterer().cluster(classified), payload.affected_count
     )
     return {
-        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "run_id": payload.run_id or trace.get("run_id"),
         "count": len(clusters),
         "clusters": [c.model_dump() for c in clusters],
     }
@@ -150,14 +163,9 @@ def cluster_failures(payload: VerifyRequest) -> dict:
 @router.post("/failures/explorer")
 def failure_explorer(payload: VerifyRequest) -> dict:
     """Return the full investigation workspace for one failure cluster."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to explore a cluster.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -166,7 +174,7 @@ def failure_explorer(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
     clusters = _scale_clusters(
         FailureClusterer().cluster(classified), payload.affected_count
@@ -244,14 +252,9 @@ def failure_explorer(payload: VerifyRequest) -> dict:
 @router.post("/failures/evidence")
 def build_evidence(payload: VerifyRequest) -> dict:
     """Build evidence packets for clustered failures."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to build evidence.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -260,7 +263,7 @@ def build_evidence(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
     clusters = _scale_clusters(
         FailureClusterer().cluster(classified), payload.affected_count
@@ -268,7 +271,7 @@ def build_evidence(payload: VerifyRequest) -> dict:
     results_map = {r.verification_id: r for r in report.results}
     packets = [EvidenceBuilder().build(c, classified, results_map).model_dump() for c in clusters]
     return {
-        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "run_id": payload.run_id or trace.get("run_id"),
         "count": len(packets),
         "evidence": packets,
     }
@@ -277,14 +280,9 @@ def build_evidence(payload: VerifyRequest) -> dict:
 @router.post("/failures/root-cause")
 def root_cause(payload: VerifyRequest) -> dict:
     """Generate root causes for clustered failures."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to generate root causes.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -293,7 +291,7 @@ def root_cause(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
     clusters = _scale_clusters(
         FailureClusterer().cluster(classified), payload.affected_count
@@ -305,7 +303,7 @@ def root_cause(payload: VerifyRequest) -> dict:
         for c, p in zip(clusters, packets, strict=False)
     ]
     return {
-        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "run_id": payload.run_id or trace.get("run_id"),
         "count": len(reports),
         "root_causes": reports,
     }
@@ -314,14 +312,9 @@ def root_cause(payload: VerifyRequest) -> dict:
 @router.post("/failures/fix-recommendation")
 def fix_recommendation(payload: VerifyRequest) -> dict:
     """Generate fix recommendations for clustered failures."""
-    if payload.trace is None:
-        return error_response(
-            404,
-            "RUN_NOT_FOUND",
-            "Run persistence is not implemented yet; send `trace` to generate fix recommendations.",
-        )
-    if not isinstance(payload.trace.get("spans"), list):
-        return error_response(400, "INVALID_TRACE", "trace.spans must be a list.")
+    trace, error = _resolve_trace(payload)
+    if error:
+        return error
 
     sources = payload.artifact_sources or ["stripe", "git", "policy"]
     from backend.connectors.registry import ConnectorRegistry
@@ -330,7 +323,7 @@ def fix_recommendation(payload: VerifyRequest) -> dict:
         [c for c in default_registry().connectors if c.source in sources]
     )
     engine = VerificationEngine(registry)
-    report = engine.verify_trace(payload.trace, actor=payload.actor, run_id=payload.run_id)
+    report = engine.verify_trace(trace, actor=payload.actor, run_id=payload.run_id)
     classified = FailureClassifier().classify_all(report.results)
     clusters = _scale_clusters(
         FailureClusterer().cluster(classified), payload.affected_count
@@ -346,7 +339,7 @@ def fix_recommendation(payload: VerifyRequest) -> dict:
         for c, rc, p in zip(clusters, root_reports, packets, strict=False)
     ]
     return {
-        "run_id": payload.run_id or payload.trace.get("run_id"),
+        "run_id": payload.run_id or trace.get("run_id"),
         "count": len(recs),
         "recommendations": recs,
     }
