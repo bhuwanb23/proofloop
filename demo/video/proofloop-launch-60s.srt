@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+Most AI failures aren't discovered by developers.
+
+2
+00:00:04,000 --> 00:00:09,500
+They're discovered by customers.
+
+3
+00:00:09,500 --> 00:00:16,000
+ProofLoop detected Policy Drift affecting 386 customers.
+
+4
+00:00:16,000 --> 00:00:22,500
+The AI believed policy v3. Reality had already moved to v4.
+
+5
+00:00:22,500 --> 00:00:29,000
+Root cause: refund-service still references policy_v3.md.
+
+6
+00:00:29,000 --> 00:00:35,000
+Fix: update policy_loader.py and re-verify.
+
+7
+00:00:35,000 --> 00:00:43,000
+After the fix: 386 to 16. A 95.8% improvement.
+
+8
+00:00:43,000 --> 00:00:50,000
+370 customer failures prevented.
+
+9
+00:00:50,000 --> 00:00:54,000
+Verified against Stripe, active policy, and Git.
+
+10
+00:00:54,000 --> 00:01:00,000
+ProofLoop catches AI failures before customers do.
