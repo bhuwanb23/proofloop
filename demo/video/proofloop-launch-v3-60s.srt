@@ -1,0 +1,58 @@
+1
+00:00:00,600 --> 00:00:04,400
+The agent reported success.
+Nobody checked whether it was true.
+
+2
+00:00:05,000 --> 00:00:08,100
+It didn't.
+386 customers found out first.
+
+3
+00:00:08,600 --> 00:00:12,200
+Four failure modes.
+One root cause.
+
+4
+00:00:13,000 --> 00:00:17,800
+ProofLoop detects the drift
+before a single customer complaint.
+
+5
+00:00:18,500 --> 00:00:23,200
+It compares the claim to the artifact.
+It never paraphrases.
+
+6
+00:00:24,000 --> 00:00:28,600
+Root cause, not a guess.
+98% confidence, backed by the diff.
+
+7
+00:00:29,400 --> 00:00:34,000
+A patch you review before it ships.
+370 customer failures prevented.
+
+8
+00:00:34,800 --> 00:00:39,800
+386 affected, now 16.
+95.8% reduction, measured again.
+
+9
+00:00:40,400 --> 00:00:45,000
+519 customer failures prevented
+across four failure modes.
+
+10
+00:00:45,800 --> 00:00:50,200
+The same check runs after the fix.
+It has to pass.
+
+11
+00:00:51,000 --> 00:00:55,400
+The LLM never decides pass or fail.
+Evidence does.
+
+12
+00:00:56,000 --> 00:00:59,600
+Reality gets the final vote.
