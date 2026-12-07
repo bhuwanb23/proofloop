@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none" role="img" aria-label="ProofLoop failure taxonomy">
+  <defs>
+    <linearGradient id="topTint3" x1="800" y1="0" x2="800" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3F7FF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="cardShadow3" x="-15%" y="-25%" width="130%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0B1220" flood-opacity="0.05"/>
+    </filter>
+    <mask id="gapT">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <path d="M160 264 L238 342 L396 162" stroke="#000000" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect width="1600" height="300" fill="url(#topTint3)"/>
+
+  <text x="80" y="70" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3.2" fill="#3A6FF7">FAILURE TAXONOMY</text>
+  <text x="80" y="124" font-family="'Segoe UI Variable Display','Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-1" fill="#0B1220">Six ways reality disagrees with the claim.</text>
+  <text x="80" y="160" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="18" fill="#4A5566">Classified deterministically before severity, clustering, and evidence are attached.</text>
+  <text x="1520" y="78" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="12" letter-spacing="1.4" fill="#98A2B3">TAXONOMY · v1.0</text>
+
+  <!-- Status row -->
+  <g>
+    <rect x="80" y="200" width="268" height="96" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="102" cy="228" r="5" fill="#12A150"/>
+    <text x="118" y="233" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B1220">VERIFIED</text>
+    <text x="100" y="264" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#697386">Artifact matches the claim.</text>
+
+    <rect x="373" y="200" width="268" height="96" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="395" cy="228" r="5" fill="#E5484D"/>
+    <text x="411" y="233" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B1220">FAILED</text>
+    <text x="393" y="264" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#697386">Claim contradicted or absent.</text>
+
+    <rect x="666" y="200" width="268" height="96" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="688" cy="228" r="5" fill="#D99A00"/>
+    <text x="704" y="233" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B1220">PARTIAL</text>
+    <text x="686" y="264" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#697386">Some work, not all of it.</text>
+
+    <rect x="959" y="200" width="268" height="96" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="981" cy="228" r="5" fill="#3A6FF7"/>
+    <text x="997" y="233" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B1220">STALE</text>
+    <text x="979" y="264" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#697386">Exists, but no longer current.</text>
+
+    <rect x="1252" y="200" width="268" height="96" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="1274" cy="228" r="5" fill="#98A2B3"/>
+    <text x="1290" y="233" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B1220">UNKNOWN</text>
+    <text x="1272" y="264" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#697386">No artifact source available.</text>
+  </g>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="80" y="336" width="461" height="206" rx="18" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow3)"/>
+    <rect x="104" y="360" width="180" height="26" rx="13" fill="#FDECEE"/>
+    <text x="118" y="378" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#C93137">MISSING_ARTIFACT</text>
+    <text x="517" y="378" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#B4BDCA">01</text>
+    <text x="104" y="424" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">Missing Artifact</text>
+    <text x="104" y="454" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">The agent reported success. The source system</text>
+    <text x="104" y="476" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">has no record of it.</text>
+    <line x1="104" y1="500" x2="517" y2="500" stroke="#EEF1F5"/>
+    <text x="104" y="522" font-family="'Consolas','Cascadia Code',monospace" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#98A2B3">SIGNAL</text>
+    <text x="172" y="522" font-family="'Consolas','Cascadia Code',monospace" font-size="11.5" fill="#2F5FD0">refund → no refund object</text>
+
+    <rect x="569" y="336" width="461" height="206" rx="18" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow3)"/>
+    <rect x="593" y="360" width="180" height="26" rx="13" fill="#FDECEE"/>
+    <text x="607" y="378" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#C93137">WRONG_ARTIFACT</text>
+    <text x="1006" y="378" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#B4BDCA">02</text>
+    <text x="593" y="424" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">Wrong Artifact</text>
+    <text x="593" y="454" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">A record exists, but it belongs to a different</text>
+    <text x="593" y="476" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">customer, amount, or entity.</text>
+    <line x1="593" y1="500" x2="1006" y2="500" stroke="#EEF1F5"/>
+    <text x="593" y="522" font-family="'Consolas','Cascadia Code',monospace" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#98A2B3">SIGNAL</text>
+    <text x="661" y="522" font-family="'Consolas','Cascadia Code',monospace" font-size="11.5" fill="#2F5FD0">refund → wrong customer_id</text>
+
+    <rect x="1058" y="336" width="461" height="206" rx="18" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow3)"/>
+    <rect x="1082" y="360" width="180" height="26" rx="13" fill="#FFF6E0"/>
+    <text x="1096" y="378" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#9A6B00">PARTIAL_COMPLETION</text>
+    <text x="1495" y="378" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#B4BDCA">03</text>
+    <text x="1082" y="424" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">Partial Completion</text>
+    <text x="1082" y="454" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">Part of the claimed work landed. The remainder</text>
+    <text x="1082" y="476" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">never happened.</text>
+    <line x1="1082" y1="500" x2="1495" y2="500" stroke="#EEF1F5"/>
+    <text x="1082" y="522" font-family="'Consolas','Cascadia Code',monospace" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#98A2B3">SIGNAL</text>
+    <text x="1150" y="522" font-family="'Consolas','Cascadia Code',monospace" font-size="11.5" fill="#9A6B00">3 files claimed → 2 changed</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="80" y="566" width="461" height="206" rx="18" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow3)"/>
+    <rect x="104" y="590" width="180" height="26" rx="13" fill="#FDECEE"/>
+    <text x="118" y="608" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#C93137">POLICY_MISMATCH</text>
+    <text x="517" y="608" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#B4BDCA">04</text>
+    <text x="104" y="654" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">Policy Mismatch</text>
+    <text x="104" y="684" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">The outcome contradicts the active policy version</text>
+    <text x="104" y="706" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">or rule.</text>
+    <line x1="104" y1="730" x2="517" y2="730" stroke="#EEF1F5"/>
+    <text x="104" y="752" font-family="'Consolas','Cascadia Code',monospace" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#98A2B3">SIGNAL</text>
+    <text x="172" y="752" font-family="'Consolas','Cascadia Code',monospace" font-size="11.5" fill="#C93137">policy v4 → applied v3</text>
+
+    <rect x="569" y="566" width="461" height="206" rx="18" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow3)"/>
+    <rect x="593" y="590" width="180" height="26" rx="13" fill="#EDF2FF"/>
+    <text x="607" y="608" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#2F5FD0">STATE_DRIFT</text>
+    <text x="1006" y="608" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#B4BDCA">05</text>
+    <text x="593" y="654" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">State Drift</text>
+    <text x="593" y="684" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">The system state moved after the claim,</text>
+    <text x="593" y="706" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">invalidating the evidence.</text>
+    <line x1="593" y1="730" x2="1006" y2="730" stroke="#EEF1F5"/>
+    <text x="593" y="752" font-family="'Consolas','Cascadia Code',monospace" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#98A2B3">SIGNAL</text>
+    <text x="661" y="752" font-family="'Consolas','Cascadia Code',monospace" font-size="11.5" fill="#2F5FD0">status changed post-claim</text>
+
+    <rect x="1058" y="566" width="461" height="206" rx="18" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow3)"/>
+    <rect x="1082" y="590" width="180" height="26" rx="13" fill="#EDF2FF"/>
+    <text x="1096" y="608" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#2F5FD0">STALE_ARTIFACT</text>
+    <text x="1495" y="608" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#B4BDCA">06</text>
+    <text x="1082" y="654" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">Stale Artifact</text>
+    <text x="1082" y="684" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">The artifact exists, but it is outdated relative to</text>
+    <text x="1082" y="706" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13.5" fill="#4A5566">the current source.</text>
+    <line x1="1082" y1="730" x2="1495" y2="730" stroke="#EEF1F5"/>
+    <text x="1082" y="752" font-family="'Consolas','Cascadia Code',monospace" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#98A2B3">SIGNAL</text>
+    <text x="1150" y="752" font-family="'Consolas','Cascadia Code',monospace" font-size="11.5" fill="#2F5FD0">cached v3 → active v4</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="80" y1="822" x2="1520" y2="822" stroke="#E7EBF1"/>
+  <g transform="translate(80 834) scale(0.039)">
+    <circle cx="256" cy="256" r="150" stroke="#0B1220" stroke-width="30" mask="url(#gapT)"/>
+    <path d="M160 264 L238 342 L396 162" stroke="#3A6FF7" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="112" y="858" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#0B1220">ProofLoop</text>
+  <text x="1520" y="858" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#98A2B3">Reality Verification for AI</text>
+</svg>

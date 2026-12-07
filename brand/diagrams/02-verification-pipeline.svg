@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" fill="none" role="img" aria-label="The ProofLoop verification pipeline">
+  <defs>
+    <linearGradient id="topTint2" x1="800" y1="0" x2="800" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3F7FF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="nodeShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0B1220" flood-opacity="0.08"/>
+    </filter>
+    <mask id="gapP">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <path d="M160 264 L238 342 L396 162" stroke="#000000" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <rect width="1600" height="640" fill="#FFFFFF"/>
+  <rect width="1600" height="280" fill="url(#topTint2)"/>
+
+  <text x="80" y="70" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3.2" fill="#3A6FF7">THE VERIFICATION LOOP</text>
+  <text x="80" y="124" font-family="'Segoe UI Variable Display','Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-1" fill="#0B1220">From what the agent said to what reality proves.</text>
+  <text x="80" y="160" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="18" fill="#4A5566">Seven deterministic steps. Evidence at every step. No LLM in the pass/fail decision.</text>
+  <text x="1520" y="78" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="12" letter-spacing="1.4" fill="#98A2B3">PIPELINE · v1.0</text>
+
+  <!-- Track -->
+  <line x1="160" y1="316" x2="1440" y2="316" stroke="#DDE3EC" stroke-width="2"/>
+
+  <!-- 1 -->
+  <circle cx="160" cy="316" r="36" fill="#FFFFFF" stroke="#C9D0DB" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="160" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#0B1220">01</text>
+  <text x="160" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Raw trace</text>
+  <text x="160" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">agent spans</text>
+
+  <!-- 2 -->
+  <circle cx="373" cy="316" r="36" fill="#FFFFFF" stroke="#C9D0DB" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="373" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#0B1220">02</text>
+  <text x="373" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Structured claim</text>
+  <text x="373" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">action + entities</text>
+
+  <!-- 3 -->
+  <circle cx="587" cy="316" r="36" fill="#FFFFFF" stroke="#9DB9F7" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="587" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#3A6FF7">03</text>
+  <text x="587" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Artifact</text>
+  <text x="587" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">Stripe · Git · Policy</text>
+
+  <!-- 4 -->
+  <circle cx="800" cy="316" r="36" fill="#3A6FF7" stroke="#3A6FF7" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="800" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#FFFFFF">04</text>
+  <text x="800" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Verdict</text>
+  <text x="800" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">rule-based decision</text>
+  <g font-family="'Consolas','Cascadia Code',monospace" font-size="11" font-weight="700" letter-spacing="0.6">
+    <rect x="656" y="436" width="66" height="26" rx="13" fill="#E9F7EF" stroke="#B9E4C9"/>
+    <text x="689" y="453" text-anchor="middle" fill="#0F8A45">PASS</text>
+    <rect x="730" y="436" width="66" height="26" rx="13" fill="#FDECEE" stroke="#F6C6CA"/>
+    <text x="763" y="453" text-anchor="middle" fill="#C93137">FAIL</text>
+    <rect x="804" y="436" width="66" height="26" rx="13" fill="#FFF6E0" stroke="#F2DCA6"/>
+    <text x="837" y="453" text-anchor="middle" fill="#9A6B00">PARTIAL</text>
+    <rect x="878" y="436" width="66" height="26" rx="13" fill="#EDF2FF" stroke="#C7D7FB"/>
+    <text x="911" y="453" text-anchor="middle" fill="#2F5FD0">STALE</text>
+  </g>
+
+  <!-- 5 -->
+  <circle cx="1013" cy="316" r="36" fill="#FFFFFF" stroke="#F0A9AD" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="1013" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#D93A40">05</text>
+  <text x="1013" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Failure</text>
+  <text x="1013" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">class + severity</text>
+
+  <!-- 6 -->
+  <circle cx="1227" cy="316" r="36" fill="#FFFFFF" stroke="#EBCB8B" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="1227" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#B07C00">06</text>
+  <text x="1227" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Fix</text>
+  <text x="1227" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">root cause + patch</text>
+
+  <!-- 7 -->
+  <circle cx="1440" cy="316" r="36" fill="#12A150" stroke="#12A150" stroke-width="2" filter="url(#nodeShadow)"/>
+  <text x="1440" y="322" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="14" font-weight="700" fill="#FFFFFF">07</text>
+  <text x="1440" y="392" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Reverify</text>
+  <text x="1440" y="416" text-anchor="middle" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">before → after</text>
+  <rect x="1379" y="436" width="122" height="26" rx="13" fill="#E9F7EF" stroke="#B9E4C9"/>
+  <text x="1440" y="453" text-anchor="middle" font-family="'Consolas','Cascadia Code',monospace" font-size="11" font-weight="700" fill="#0F8A45">386 → 16</text>
+
+  <!-- Note -->
+  <rect x="160" y="512" width="1280" height="64" rx="16" fill="#F7F9FC" stroke="#E7EBF1"/>
+  <rect x="186" y="530" width="4" height="28" rx="2" fill="#3A6FF7"/>
+  <text x="208" y="549" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0B1220">Hard invariant</text>
+  <text x="316" y="549" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" fill="#4A5566">the pass/fail decision is made only by the Verification Engine, using deterministic rules.</text>
+
+  <!-- Footer -->
+  <line x1="80" y1="596" x2="1520" y2="596" stroke="#E7EBF1"/>
+  <g transform="translate(80 608) scale(0.039)">
+    <circle cx="256" cy="256" r="150" stroke="#0B1220" stroke-width="30" mask="url(#gapP)"/>
+    <path d="M160 264 L238 342 L396 162" stroke="#3A6FF7" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="112" y="631" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#0B1220">ProofLoop</text>
+  <text x="1520" y="631" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#98A2B3">Reality Verification for AI</text>
+</svg>

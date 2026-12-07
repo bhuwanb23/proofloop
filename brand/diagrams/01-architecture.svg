@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" role="img" aria-label="ProofLoop system architecture">
+  <defs>
+    <linearGradient id="topTint" x1="800" y1="0" x2="800" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3F7FF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0B1220" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0.5 1 L8.5 5 L0.5 9" fill="none" stroke="#B4BDCA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <mask id="gapFoot">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <path d="M160 264 L238 342 L396 162" stroke="#000000" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#FFFFFF"/>
+  <rect width="1600" height="380" fill="url(#topTint)"/>
+
+  <!-- Header -->
+  <text x="80" y="72" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3.2" fill="#3A6FF7">PROOFLOOP — SYSTEM ARCHITECTURE</text>
+  <text x="80" y="128" font-family="'Segoe UI Variable Display','Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2" fill="#0B1220">Every claim, checked against reality.</text>
+  <text x="80" y="166" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#4A5566">A deterministic verification loop for AI agents — claim, artifact, verdict, failure, fix, reverification.</text>
+  <text x="1520" y="82" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="12" letter-spacing="1.4" fill="#98A2B3">v1.0 · LOCAL / OFFLINE</text>
+
+  <!-- Frontend -->
+  <rect x="80" y="200" width="1440" height="84" rx="16" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow)"/>
+  <rect x="104" y="224" width="5" height="36" rx="2.5" fill="#3A6FF7"/>
+  <text x="126" y="232" font-family="'Consolas','Cascadia Code',monospace" font-size="11" font-weight="600" letter-spacing="2" fill="#8A94A6">FRONTEND</text>
+  <text x="126" y="263" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">Next.js console</text>
+  <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13" font-weight="500" fill="#4A5566">
+    <rect x="520" y="227" width="120" height="30" rx="15" fill="#F5F7FA" stroke="#E5E9EF"/>
+    <text x="580" y="247" text-anchor="middle">Upload run</text>
+    <rect x="650" y="227" width="96" height="30" rx="15" fill="#F5F7FA" stroke="#E5E9EF"/>
+    <text x="698" y="247" text-anchor="middle">Results</text>
+    <rect x="756" y="227" width="132" height="30" rx="15" fill="#F5F7FA" stroke="#E5E9EF"/>
+    <text x="822" y="247" text-anchor="middle">Failure mode</text>
+    <rect x="898" y="227" width="70" height="30" rx="15" fill="#F5F7FA" stroke="#E5E9EF"/>
+    <text x="933" y="247" text-anchor="middle">Fix</text>
+    <rect x="978" y="227" width="136" height="30" rx="15" fill="#F5F7FA" stroke="#E5E9EF"/>
+    <text x="1046" y="247" text-anchor="middle">Before / after</text>
+  </g>
+  <text x="1488" y="247" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="12" fill="#98A2B3">Next.js 15 · React</text>
+
+  <!-- Frontend -> API -->
+  <path d="M800 284 L800 312" stroke="#B4BDCA" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+  <text x="812" y="304" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#98A2B3">HTTPS · JSON</text>
+
+  <!-- API -->
+  <rect x="80" y="316" width="1440" height="76" rx="16" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow)"/>
+  <rect x="104" y="336" width="5" height="36" rx="2.5" fill="#3A6FF7"/>
+  <text x="126" y="345" font-family="'Consolas','Cascadia Code',monospace" font-size="11" font-weight="600" letter-spacing="2" fill="#8A94A6">API LAYER</text>
+  <text x="126" y="376" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#0B1220">FastAPI</text>
+  <text x="420" y="361" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#4A5566">Validation · routing · orchestration · response shaping</text>
+  <text x="1488" y="361" text-anchor="end" font-family="'Consolas','Cascadia Code',monospace" font-size="12" fill="#98A2B3">REST / JSON</text>
+
+  <!-- API -> Core -->
+  <path d="M800 392 L800 420" stroke="#B4BDCA" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+  <text x="812" y="412" font-family="'Consolas','Cascadia Code',monospace" font-size="11" fill="#98A2B3">deterministic</text>
+
+  <!-- Core band -->
+  <rect x="80" y="424" width="1440" height="300" rx="24" fill="#FAFBFD" stroke="#E7EBF1"/>
+  <text x="112" y="460" font-family="'Consolas','Cascadia Code',monospace" font-size="11" font-weight="600" letter-spacing="2" fill="#3A6FF7">VERIFICATION CORE</text>
+  <text x="1488" y="460" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13" font-style="italic" fill="#8A94A6">No LLM decides pass or fail.</text>
+
+  <!-- Modules -->
+  <g>
+    <rect x="112" y="484" width="256" height="208" rx="16" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow)"/>
+    <text x="134" y="516" font-family="'Consolas','Cascadia Code',monospace" font-size="12" font-weight="700" fill="#3A6FF7">01</text>
+    <text x="134" y="548" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Claim Intelligence</text>
+    <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#697386">
+      <text x="134" y="584">Trace → structured claims</text>
+      <text x="134" y="610">Entity + action rules</text>
+      <text x="134" y="636">Deterministic claim IDs</text>
+    </g>
+
+    <rect x="390" y="484" width="256" height="208" rx="16" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow)"/>
+    <text x="412" y="516" font-family="'Consolas','Cascadia Code',monospace" font-size="12" font-weight="700" fill="#3A6FF7">02</text>
+    <text x="412" y="548" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Artifact Connectors</text>
+    <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#697386">
+      <text x="412" y="584">Stripe · Git · Policy</text>
+      <text x="412" y="610">Fetch and normalize reality</text>
+      <text x="412" y="636">Read-only, no mutation</text>
+    </g>
+
+    <rect x="668" y="484" width="256" height="208" rx="16" fill="#FFFFFF" stroke="#3A6FF7" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="690" y="516" font-family="'Consolas','Cascadia Code',monospace" font-size="12" font-weight="700" fill="#3A6FF7">03</text>
+    <text x="690" y="548" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Verification Engine</text>
+    <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#697386">
+      <text x="690" y="584">Claim vs. artifact</text>
+      <text x="690" y="610">PASS · FAIL · PARTIAL · STALE</text>
+      <text x="690" y="636">Rule-based, explainable</text>
+    </g>
+    <text x="690" y="681" font-family="'Consolas','Cascadia Code',monospace" font-size="10.5" font-weight="600" letter-spacing="1" fill="#3A6FF7">THE DECISION POINT</text>
+
+    <rect x="946" y="484" width="256" height="208" rx="16" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow)"/>
+    <text x="968" y="516" font-family="'Consolas','Cascadia Code',monospace" font-size="12" font-weight="700" fill="#3A6FF7">04</text>
+    <text x="968" y="548" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Failure + Evidence</text>
+    <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#697386">
+      <text x="968" y="584">Classify · score severity</text>
+      <text x="968" y="610">Cluster by root pattern</text>
+      <text x="968" y="636">Assemble proof trail</text>
+    </g>
+
+    <rect x="1224" y="484" width="256" height="208" rx="16" fill="#FFFFFF" stroke="#E5E9EF" filter="url(#cardShadow)"/>
+    <text x="1246" y="516" font-family="'Consolas','Cascadia Code',monospace" font-size="12" font-weight="700" fill="#3A6FF7">05</text>
+    <text x="1246" y="548" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#0B1220">Remediation</text>
+    <g font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#697386">
+      <text x="1246" y="584">Root cause + fix</text>
+      <text x="1246" y="610">Reverify after change</text>
+      <text x="1246" y="636">Before / after delta</text>
+    </g>
+  </g>
+
+  <!-- Reality sources -->
+  <text x="112" y="762" font-family="'Consolas','Cascadia Code',monospace" font-size="11" font-weight="600" letter-spacing="2" fill="#8A94A6">REALITY SOURCES</text>
+
+  <g>
+    <path d="M277 776 L277 728" stroke="#D5DBE4" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <path d="M631 776 L631 728" stroke="#D5DBE4" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <path d="M985 776 L985 728" stroke="#D5DBE4" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <path d="M1339 776 L1339 728" stroke="#D5DBE4" stroke-width="1.2" stroke-dasharray="3 5"/>
+
+    <rect x="112" y="776" width="330" height="68" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="140" cy="810" r="12" fill="#F2F6FF"/>
+    <path d="M135 806 h10 M135 810 h10 M135 814 h6" stroke="#3A6FF7" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="164" y="806" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#0B1220">Stripe</text>
+    <text x="164" y="826" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#8A94A6">payments · refunds · charges</text>
+
+    <rect x="466" y="776" width="330" height="68" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="494" cy="810" r="12" fill="#F2F6FF"/>
+    <path d="M489 815 l3 -4 l3 3 l4 -7" stroke="#3A6FF7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="518" y="806" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#0B1220">Git</text>
+    <text x="518" y="826" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#8A94A6">commits · files · diffs</text>
+
+    <rect x="820" y="776" width="330" height="68" rx="14" fill="#FFFFFF" stroke="#E5E9EF"/>
+    <circle cx="848" cy="810" r="12" fill="#F2F6FF"/>
+    <path d="M842 810 h12 M848 804 v12" stroke="#3A6FF7" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="872" y="806" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#0B1220">Policy</text>
+    <text x="872" y="826" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#8A94A6">versions · rules · windows</text>
+
+    <rect x="1174" y="776" width="330" height="68" rx="14" fill="#FCFCFD" stroke="#C9D1DC" stroke-dasharray="5 5"/>
+    <circle cx="1202" cy="810" r="12" fill="#F1F2F5"/>
+    <circle cx="1202" cy="810" r="3.2" fill="#A6AFBE"/>
+    <text x="1226" y="806" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#697386">LLM</text>
+    <text x="1226" y="826" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#98A2B3">optional summary only</text>
+  </g>
+
+  <!-- Storage / footer note -->
+  <rect x="112" y="864" width="520" height="44" rx="22" fill="#F5F7FA" stroke="#E5E9EF"/>
+  <g transform="translate(132 878) scale(0.03125)">
+    <ellipse cx="16" cy="12" rx="10" ry="4" fill="none" stroke="#697386" stroke-width="3"/>
+    <path d="M6 12 v10 c0 2.2 4.5 4 10 4 s10 -1.8 10 -4 V12" fill="none" stroke="#697386" stroke-width="3"/>
+  </g>
+  <text x="164" y="891" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="13" fill="#4A5566">SQLite — runs, claims, artifacts, results</text>
+  <text x="1488" y="891" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#8A94A6">Runs fully offline · no external keys required</text>
+
+  <!-- Footer -->
+  <line x1="80" y1="930" x2="1520" y2="930" stroke="#E7EBF1"/>
+  <g transform="translate(80 944) scale(0.046875)">
+    <circle cx="256" cy="256" r="150" stroke="#0B1220" stroke-width="30" mask="url(#gapFoot)"/>
+    <path d="M160 264 L238 342 L396 162" stroke="#3A6FF7" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="114" y="974" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B1220">ProofLoop</text>
+  <text x="1520" y="974" text-anchor="end" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="12" letter-spacing="0.4" fill="#98A2B3">Reality Verification for AI</text>
+</svg>
