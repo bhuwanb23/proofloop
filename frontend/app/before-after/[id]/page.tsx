@@ -126,7 +126,7 @@ export default function BeforeAfterPage() {
         <DashboardHeader live />
 
         <BeforeAfterHero
-          clusterName={`${clusterName} Reduced`}
+          clusterName={clusterName}
           before={before}
           after={after}
           improvement={improvement}
